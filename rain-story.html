@@ -8,105 +8,131 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg-sky: #e0f2fe;
-      --card-bg: #ffffff;
-      --text-dark: #1e293b;
-      --accent-blue: #0284c7;
-      --accent-orange: #ea580c;
-      --border-soft: #bae6fd;
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: linear-gradient(180deg, #7dd3fc 0%, #e0f2fe 50%, #dcfce7 100%);
+      background: #4db2e8;
       font-family: 'Quicksand', sans-serif;
-      color: var(--text-dark);
+      color: #333;
       min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 16px;
+      padding: 24px 16px 210px;
     }
 
+    /* Ana Sayfa İle Birebir Aynı Arka Plan Öğeleri */
+    .sun {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      width: 110px;
+      height: 110px;
+      background: #ffc93c;
+      border-radius: 50%;
+      box-shadow: 0 0 0 15px rgba(255, 201, 60, .35);
+      z-index: 0;
+    }
+    .cloud {
+      position: fixed;
+      background: #fff;
+      border-radius: 50px;
+      padding: 20px 40px;
+      z-index: 0;
+      opacity: .95;
+    }
+    .cloud1 { top: 60px; left: 30%; }
+    .cloud2 { top: 40px; right: 10%; }
+    .balloon {
+      position: fixed;
+      top: 120px;
+      right: 60px;
+      font-size: 60px;
+      z-index: 0;
+    }
+    .grass {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 180px;
+      background: #3db83d;
+      z-index: 0;
+      border-top: 10px solid #4ec94e;
+    }
+
+    /* Üst Kontrol Çubuğu */
     .top-bar {
+      position: relative;
+      z-index: 1;
       width: 100%;
-      max-width: 1040px;
+      max-width: 1000px;
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
 
-    .nav-links {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .home-link {
-      background: #ffffff;
-      color: var(--accent-blue);
-      text-decoration: none;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 0.95rem;
-      padding: 8px 16px;
-      border-radius: 20px;
-      border: 2px solid var(--border-soft);
-      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
-      transition: 0.2s;
-    }
-
-    .home-link:hover {
-      background: var(--accent-blue);
-      color: #ffffff;
-    }
-
-    .controls-group {
+    .nav-links, .controls-group {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
     }
 
+    .topbtn {
+      display: inline-block;
+      background: #fff;
+      border: 2px solid #ffb300;
+      padding: 8px 16px;
+      border-radius: 25px;
+      text-decoration: none;
+      color: #1a2a6c;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 0.92rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transition: 0.2s;
+    }
+    .topbtn:hover { background: #fff7e6; transform: translateY(-1px); }
+
     .pill-btn {
-      background: #ffffff;
-      border: 2px solid var(--accent-blue);
-      color: var(--accent-blue);
+      background: #fff;
+      border: 2px solid #ff8a00;
+      color: #1a2a6c;
       font-family: 'Fredoka', sans-serif;
       font-size: 0.9rem;
       padding: 7px 14px;
-      border-radius: 20px;
+      border-radius: 25px;
       cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
       transition: 0.2s;
     }
-
     .pill-btn.active, .pill-btn:hover {
-      background: var(--accent-blue);
-      color: #ffffff;
+      background: #ff8a00;
+      color: #fff;
     }
 
-    .book-stage {
+    /* Ana Kitap Kartı (Ana Sayfa .card Stiliyle Birebir Uyumlu) */
+    .book-card {
+      position: relative;
+      z-index: 1;
       width: 100%;
-      max-width: 1040px;
-      min-height: 540px;
-      background: var(--card-bg);
-      border-radius: 26px;
-      border: 4px solid #ffffff;
-      box-shadow: 0 18px 45px rgba(2, 132, 199, 0.18);
+      max-width: 1000px;
+      background: #fff7e6;
+      border: 4px solid #ffb300;
+      border-radius: 25px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
     }
 
     .page {
       display: none;
       width: 100%;
-      flex: 1;
       animation: fadeIn 0.35s ease;
     }
 
@@ -114,48 +140,49 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       align-items: center;
+      min-height: 490px;
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: scale(0.99); }
+      to { opacity: 1; transform: scale(1); }
     }
 
+    /* Sol Görsel Alanı (Arka Planla Yumuşak Geçişli, Beyaz Kutu Yok) */
     .visual-side {
       width: 100%;
       height: 100%;
-      min-height: 520px;
-      background: #f0f9ff;
+      min-height: 490px;
+      background: #fff7e6;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      padding: 20px;
     }
 
     .visual-side img {
       width: 100%;
       height: 100%;
-      max-height: 480px;
       object-fit: cover;
-      border-radius: 18px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+      -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1) 84%, rgba(0,0,0,0) 100%);
+      mask-image: linear-gradient(to right, rgba(0,0,0,1) 84%, rgba(0,0,0,0) 100%);
     }
 
+    /* Sağ Okuma Alanı (Kartın Sıcak Krem Rengiyle Tek Parça) */
     .text-side {
       padding: 36px 40px;
+      background: transparent;
       display: flex;
       flex-direction: column;
       justify-content: center;
       gap: 14px;
     }
 
-    .page-badge {
+    .badge {
       align-self: flex-start;
-      background: #fff7ed;
-      color: var(--accent-orange);
-      border: 1.5px solid #fed7aa;
-      padding: 5px 14px;
+      background: #e85d04;
+      color: #fff;
+      padding: 6px 16px;
       border-radius: 20px;
       font-family: 'Fredoka', sans-serif;
       font-size: 0.88rem;
@@ -163,85 +190,104 @@
 
     .text-side h1, .text-side h2 {
       font-family: 'Fredoka', sans-serif;
-      color: var(--accent-orange);
-      font-size: clamp(1.4rem, 2.3vw, 2rem);
+      color: #1a2a6c;
+      font-size: clamp(1.5rem, 2.4vw, 2.1rem);
       line-height: 1.25;
     }
 
     .story-text {
-      font-size: clamp(1rem, 1.35vw, 1.15rem);
+      font-size: clamp(1rem, 1.3vw, 1.14rem);
       line-height: 1.65;
-      color: #334155;
+      color: #333;
       font-weight: 600;
     }
 
-    .speak-btn {
-      align-self: flex-start;
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-top: 8px;
-      background: #16a34a;
-      color: #ffffff;
+    }
+
+    .action-btn {
+      background: #1a9e4a;
+      color: #fff;
       border: none;
       font-family: 'Fredoka', sans-serif;
       font-size: 1rem;
       padding: 11px 22px;
-      border-radius: 25px;
+      border-radius: 30px;
       cursor: pointer;
-      font-weight: 600;
-      box-shadow: 0 6px 15px rgba(22, 163, 74, 0.25);
-      transition: transform 0.15s;
+      box-shadow: 0 4px 12px rgba(26, 158, 74, 0.25);
+      transition: transform 0.15s, background 0.2s;
     }
+    .action-btn:hover { background: #15803d; transform: scale(1.03); }
 
-    .speak-btn:hover { transform: scale(1.04); }
-
+    /* Alt Navigasyon */
     .nav-bar {
+      position: relative;
+      z-index: 1;
       width: 100%;
-      max-width: 1040px;
+      max-width: 1000px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 16px;
+      margin-top: 18px;
     }
 
     .nav-btn {
-      background: #ffffff;
-      color: var(--accent-blue);
-      border: 2px solid var(--accent-blue);
+      background: #fff;
+      color: #1a2a6c;
+      border: 3px solid #ffb300;
       font-family: 'Fredoka', sans-serif;
       font-size: 1rem;
       padding: 10px 24px;
-      border-radius: 25px;
+      border-radius: 30px;
       cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      transition: 0.2s;
     }
-
     .nav-btn:hover:not(:disabled) {
-      background: var(--accent-blue);
-      color: #ffffff;
+      background: #ffb300;
+      color: #fff;
     }
-
-    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .page-counter {
+      background: #fff;
+      border: 3px solid #ffb300;
+      padding: 8px 22px;
+      border-radius: 25px;
       font-family: 'Fredoka', sans-serif;
-      color: var(--text-dark);
-      font-size: 1.05rem;
-      background: rgba(255,255,255,0.8);
-      padding: 6px 16px;
-      border-radius: 20px;
+      color: #1a2a6c;
+      font-size: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
     }
 
     @media (max-width: 768px) {
-      .page.active { grid-template-columns: 1fr; }
-      .visual-side { min-height: 240px; max-height: 280px; padding: 14px; }
-      .text-side { padding: 22px; }
+      .page.active { grid-template-columns: 1fr; min-height: auto; }
+      .visual-side { min-height: 260px; max-height: 310px; }
+      .visual-side img {
+        -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 82%, rgba(0,0,0,0) 100%);
+        mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 82%, rgba(0,0,0,0) 100%);
+      }
+      .text-side { padding: 24px; }
     }
   </style>
 </head>
 <body>
 
+  <!-- Ana Sayfadaki Güneş, Bulutlar, Balon ve Çimen Arka Planı -->
+  <div class="sun"></div>
+  <div class="cloud cloud1"></div>
+  <div class="cloud cloud2"></div>
+  <div class="balloon">🎈</div>
+  <div class="grass"></div>
+
   <div class="top-bar">
     <div class="nav-links">
-      <a href="index.html" class="home-link" data-en="← Home" data-tr="← Ana Sayfa">← Home</a>
-      <a href="kesfet.html" class="home-link" data-en="🚀 Adventures" data-tr="🚀 Maceralar">🚀 Adventures</a>
+      <a href="index.html" class="topbtn" data-en="← Home" data-tr="← Ana Sayfa">← Home</a>
+      <a href="kesfet.html" class="topbtn" data-en="🚀 Adventures" data-tr="🚀 Maceralar">🚀 Adventures</a>
     </div>
     <div class="controls-group">
       <button class="pill-btn" id="speedBtn" onclick="toggleSpeed()">Speed: Normal (1.0x)</button>
@@ -250,78 +296,84 @@
     </div>
   </div>
 
-  <div class="book-stage">
-    <!-- COVER -->
+  <div class="book-card">
+    <!-- KAPAK -->
     <div class="page active">
       <div class="visual-side"><img src="rain1.jpg" alt="The Rain Game Cover"></div>
       <div class="text-side">
-        <span class="page-badge" data-en="Adventure Story • Mine, Hakan & Taha" data-tr="Macera Hikayesi • Mine, Hakan ve Taha">Adventure Story • Mine, Hakan &amp; Taha</span>
+        <span class="badge" data-en="Adventure Story • Mine, Hakan & Taha" data-tr="Macera Hikayesi • Mine, Hakan ve Taha">Adventure Story • Mine, Hakan &amp; Taha</span>
         <h1 data-en="🌧️ The Rain Game 🌈" data-tr="🌧️ Yağmur Oyunu 🌈">🌧️ The Rain Game 🌈</h1>
         <p class="story-text" data-en="How a sunny afternoon in the park turned into a magical drizzling rain and rainbows dancing in puddles!"
-           data-tr="Parktaki güneşli bir öğleden sonranın nasıl sihirli bir çiseleyen yağmura ve su birikintilerinde dans eden gökkuşaklarına dönüştüğünün hikayesi!">
+           data-tr="Parkta güneşli bir öğleden sonranın nasıl sihirli bir çiseleyen yağmura ve su birikintilerinde dans eden gökkuşaklarına dönüştüğünün hikayesi!">
           How a sunny afternoon in the park turned into a magical drizzling rain and rainbows dancing in puddles!
         </p>
-        <div style="display:flex; gap:12px; flex-wrap:wrap;">
-          <button class="speak-btn" onclick="changePage(1)" data-en="Start Reading →" data-tr="Okumaya Başla →">Start Reading →</button>
+        <div class="btn-row">
+          <button class="action-btn" onclick="changePage(1)" data-en="Start Reading →" data-tr="Okumaya Başla →">Start Reading →</button>
           <button class="pill-btn" onclick="speakCurrentPage()" data-en="🔊 Listen Intro" data-tr="🔊 Tanıtımı Dinle">🔊 Listen Intro</button>
         </div>
       </div>
     </div>
 
-    <!-- CHAPTER 1 -->
+    <!-- BÖLÜM 1 -->
     <div class="page">
       <div class="visual-side"><img src="rain1.jpg" alt="A Sunny Day in the Park"></div>
       <div class="text-side">
-        <span class="page-badge" data-en="Chapter 1 of 4" data-tr="Bölüm 1 / 4">Chapter 1 of 4</span>
+        <span class="badge" data-en="Chapter 1 of 4" data-tr="Bölüm 1 / 4">Chapter 1 of 4</span>
         <h2 data-en="1. A Sunny Day in the Park" data-tr="1. Parkta Güneşli Bir Gün">1. A Sunny Day in the Park</h2>
-        <p class="story-text" data-en="When the sun broke through the clouds and painted the playground sand a warm yellow, the children's chirping had already filled the air. Mine was on her favorite seesaw with her friend Hakan. 'Higher!' she shouted, her feet swinging in the air. Right at that moment, the sky darkened a little. The first drop fell on Hakan's nose. He looked up in surprise."
-           data-tr="Güneş bulutların arasından sıyrılıp oyun parkının kumlarını sıcak bir sarıya boyadığında çocukların cıvıltısı havayı doldurmuştu bile. Mine, arkadaşı Hakan ile en sevdiği tahterevallideydi. 'Daha yükseğe!' diye bağırdı. Tam o anda gökyüzü biraz karardı ve ilk yağmur damlası Hakan'ın burnuna düştü. Şaşkınlıkla yukarı baktı.">
-          When the sun broke through the clouds and painted the playground sand a warm yellow, the children's chirping had already filled the air. Mine was on her favorite seesaw with her friend Hakan. 'Higher!' she shouted, her feet swinging in the air. Right at that moment, the sky darkened a little. The first drop fell on Hakan's nose. He looked up in surprise.
+        <p class="story-text" data-en="When the sun broke through the clouds and painted the playground sand a warm yellow, the children's chirping had already filled the air. Mine was on her favorite seesaw with her friend Hakan. “Higher!” she shouted. Right at that moment, the sky darkened a little, and the first drop fell on Hakan's nose. He looked up in surprise."
+           data-tr="Güneş bulutların arasından sıyrılıp parkın kumlarını sıcak bir sarıya boyadığında, çocukların neşeli sesleri havayı doldurmuştu bile. Mine en sevdiği tahterevallide arkadaşı Hakan ile oynuyordu. “Daha yükseğe!” diye bağırdı. Tam o anda gökyüzü biraz karardı ve ilk yağmur damlası Hakan’ın burnuna düştü. Şaşkınlıkla yukarı baktı.">
+          When the sun broke through the clouds and painted the playground sand a warm yellow, the children's chirping had already filled the air. Mine was on her favorite seesaw with her friend Hakan. “Higher!” she shouted. Right at that moment, the sky darkened a little, and the first drop fell on Hakan's nose. He looked up in surprise.
         </p>
-        <button class="speak-btn" onclick="speakCurrentPage()" data-en="🔊 Read Aloud" data-tr="🔊 Sesli Oku">🔊 Read Aloud</button>
+        <div class="btn-row">
+          <button class="action-btn" onclick="speakCurrentPage()" data-en="🔊 Read Aloud" data-tr="🔊 Sesli Oku">🔊 Read Aloud</button>
+        </div>
       </div>
     </div>
 
-    <!-- CHAPTER 2 -->
+    <!-- BÖLÜM 2 -->
     <div class="page">
       <div class="visual-side"><img src="rain2.jpg" alt="The Rain Begins"></div>
       <div class="text-side">
-        <span class="page-badge" data-en="Chapter 2 of 4" data-tr="Bölüm 2 / 4">Chapter 2 of 4</span>
+        <span class="badge" data-en="Chapter 2 of 4" data-tr="Bölüm 2 / 4">Chapter 2 of 4</span>
         <h2 data-en="2. The Rain Begins" data-tr="2. Yağmur Başlıyor">2. The Rain Begins</h2>
-        <p class="story-text" data-en="A thin, cool, drizzling rain began. 'It's raining!' shouted Taha with joy, opening his arms wide and spinning around. Mine stuck out her tongue trying to catch the raindrops. Mine and her friend got off the seesaw and started jumping in the rain. With every jump, the water droplets sparkled like tiny glass beads. For them, the rain was a brand new part of the game."
-           data-tr="İnce, serin bir yağmur çiselemeye başladı. Taha kollarını iki yana açıp etrafında dönerek sevinçle bağırdı: 'Yağmur yağıyor!' Mine yağmur damlalarını yakalamaya çalışıyordu. Tahterevalliden inip yağmurun altında zıplamaya başladılar. Her zıplayışta su damlaları minik cam boncuklar gibi parlıyordu. Yağmur onlar için oyunun yepyeni bir parçasıydı.">
-          A thin, cool, drizzling rain began. 'It's raining!' shouted Taha with joy, opening his arms wide and spinning around. Mine stuck out her tongue trying to catch the raindrops. Mine and her friend got off the seesaw and started jumping in the rain. With every jump, the water droplets sparkled like tiny glass beads. For them, the rain was a brand new part of the game.
+        <p class="story-text" data-en="A thin, cool, drizzling rain began. “It's raining!” shouted Taha with joy, opening his arms wide and spinning around. Mine stuck out her tongue trying to catch the raindrops. They got off the seesaw and started jumping in the rain. For them, the rain was not an obstacle—it was a brand new part of the game."
+           data-tr="İnce, serin ve çiseleyen bir yağmur başladı. Taha kollarını iki yana açıp etrafında dönerek “Yağmur yağıyor!” diye sevinçle bağırdı. Mine yağmur damlalarını yakalamaya çalıştı. Tahterevalliden inip yağmurun altında zıplamaya başladılar. Onlar için yağmur bir engel değil, oyunun yepyeni bir parçasıydı.">
+          A thin, cool, drizzling rain began. “It's raining!” shouted Taha with joy, opening his arms wide and spinning around. Mine stuck out her tongue trying to catch the raindrops. They got off the seesaw and started jumping in the rain. For them, the rain was not an obstacle—it was a brand new part of the game.
         </p>
-        <button class="speak-btn" onclick="speakCurrentPage()" data-en="🔊 Read Aloud" data-tr="🔊 Sesli Oku">🔊 Read Aloud</button>
+        <div class="btn-row">
+          <button class="action-btn" onclick="speakCurrentPage()" data-en="🔊 Read Aloud" data-tr="🔊 Sesli Oku">🔊 Read Aloud</button>
+        </div>
       </div>
     </div>
 
-    <!-- CHAPTER 3 -->
+    <!-- BÖLÜM 3 -->
     <div class="page">
       <div class="visual-side"><img src="rain3.jpg" alt="Dancing in Puddles"></div>
       <div class="text-side">
-        <span class="page-badge" data-en="Chapter 3 of 4" data-tr="Bölüm 3 / 4">Chapter 3 of 4</span>
+        <span class="badge" data-en="Chapter 3 of 4" data-tr="Bölüm 3 / 4">Chapter 3 of 4</span>
         <h2 data-en="3. Dancing in Puddles" data-tr="3. Su Birikintilerinde Dans">3. Dancing in Puddles</h2>
-        <p class="story-text" data-en="After a while, the drizzling rain stopped and the sun came out to warm the wet world again. Puddles were shining everywhere. 'Who can splash the highest?' asked Hakan. One by one, they jumped into the biggest puddle. The splashing water shimmered in rainbow colors, and laughter echoed in the park."
-           data-tr="Bir süre sonra çiseleyen yağmur durdu ve güneş ıslak dünyayı yeniden ısıtmak için bulutların arasından çıktı. Her yerde su birikintileri parlıyordu. Hakan sordu: 'Kim en yükseğe su sıçratabilir?' Sırayla en büyük su birikintisine zıpladılar. Sıçrayan sular gökkuşağı renklerinde parladı ve parkta kahkahalar yankılandı.">
-          After a while, the drizzling rain stopped and the sun came out to warm the wet world again. Puddles were shining everywhere. 'Who can splash the highest?' asked Hakan. One by one, they jumped into the biggest puddle. The splashing water shimmered in rainbow colors, and laughter echoed in the park.
+        <p class="story-text" data-en="Soon the rain stopped and the sun came out again. Puddles were shining everywhere! “Who can splash the highest?” asked Hakan. One by one, they jumped into the biggest puddle. The splashing water shimmered in rainbow colors, and laughter echoed across the park."
+           data-tr="Çok geçmeden yağmur durdu ve güneş yeniden açtı. Her yerde su birikintileri parlıyordu! Hakan “En yükseğe kim sıçratacak?” diye sordu. Sırayla en büyük su birikintisinin içine zıpladılar. Sıçrayan sular gökkuşağı renklerinde parıldıyor, kahkahaları parkta yankılanıyordu.">
+          Soon the rain stopped and the sun came out again. Puddles were shining everywhere! “Who can splash the highest?” asked Hakan. One by one, they jumped into the biggest puddle. The splashing water shimmered in rainbow colors, and laughter echoed across the park.
         </p>
-        <button class="speak-btn" onclick="speakCurrentPage()" data-en="🔊 Read Aloud" data-tr="🔊 Sesli Oku">🔊 Read Aloud</button>
+        <div class="btn-row">
+          <button class="action-btn" onclick="speakCurrentPage()" data-en="🔊 Read Aloud" data-tr="🔊 Sesli Oku">🔊 Read Aloud</button>
+        </div>
       </div>
     </div>
 
-    <!-- CHAPTER 4 -->
+    <!-- BÖLÜM 4 -->
     <div class="page">
       <div class="visual-side"><img src="rain4.jpg" alt="A Magical Sunset"></div>
       <div class="text-side">
-        <span class="page-badge" data-en="Chapter 4 of 4" data-tr="Bölüm 4 / 4">Chapter 4 of 4</span>
+        <span class="badge" data-en="Chapter 4 of 4" data-tr="Bölüm 4 / 4">Chapter 4 of 4</span>
         <h2 data-en="4. A Magical Sunset" data-tr="4. Sihirli Bir Gün Batımı">4. A Magical Sunset</h2>
-        <p class="story-text" data-en="Mothers and fathers watched them from the edge of the park, smiling as they remembered their own childhood memories. As the sun began to set, the children returned to their families wet but with huge smiles on their faces. That day, the best game played in the park was the rain itself."
-           data-tr="Anne ve babalar parkın kenarından kendi çocukluk anılarını hatırlayarak gülümseyerek onları izledi. Güneş batmaya başlarken çocuklar ailelerinin yanına ıslanmış ama yüzlerinde kocaman gülümsemelerle döndüler. O gün parkta oynanan en güzel oyun yağmurun ta kendisiydi.">
-          Mothers and fathers watched them from the edge of the park, smiling as they remembered their own childhood memories. As the sun began to set, the children returned to their families wet but with huge smiles on their faces. That day, the best game played in the park was the rain itself.
+        <p class="story-text" data-en="Mothers and fathers watched them smiling, admiring how the children turned a simple rain into such great happiness. As the sun began to set, they returned with huge smiles on their faces. That day, the best game played in the park was the rain itself."
+           data-tr="Anneler ve babalar onları gülümseyerek izliyor, çocukların basit bir yağmuru nasıl böylesine büyük bir mutluluğa dönüştürdüğüne hayran kalıyorlardı. Güneş batarken yüzlerinde kocaman gülümsemelerle döndüler. O gün parkta oynanan en güzel oyun yağmurun ta kendisiydi.">
+          Mothers and fathers watched them smiling, admiring how the children turned a simple rain into such great happiness. As the sun began to set, they returned with huge smiles on their faces. That day, the best game played in the park was the rain itself.
         </p>
-        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;">
-          <button class="speak-btn" onclick="speakCurrentPage()" data-en="🔊 Read Aloud" data-tr="🔊 Sesli Oku">🔊 Read Aloud</button>
+        <div class="btn-row">
+          <button class="action-btn" onclick="speakCurrentPage()" data-en="🔊 Read Aloud" data-tr="🔊 Sesli Oku">🔊 Read Aloud</button>
           <button class="pill-btn" onclick="goToPage(0)" data-en="↺ Read Again" data-tr="↺ Baştan Oku">↺ Read Again</button>
         </div>
       </div>
