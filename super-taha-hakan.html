@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Super Taha &amp; Hakan Adventure | Taha &amp; Hakan's World</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none}
+  body{
+    background:#4db2e8;
+    font-family:'Fredoka',sans-serif;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:14px;
+    overflow-x:hidden;
+  }
+  .top-bar{
+    width:100%;
+    max-width:960px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:12px;
+  }
+  .pill-btn{
+    background:#fff;
+    border:3px solid #ffb300;
+    color:#1a2a6c;
+    font-family:'Fredoka',sans-serif;
+    font-size:0.95rem;
+    font-weight:600;
+    padding:8px 16px;
+    border-radius:25px;
+    text-decoration:none;
+    cursor:pointer;
+    box-shadow:0 4px 10px rgba(0,0,0,0.12);
+    transition:transform 0.15s;
+  }
+  .pill-btn:hover{transform:scale(1.04)}
+  .pill-btn.active{background:#ff8a00;color:#fff;border-color:#fff}
+
+  .game-card{
+    width:100%;
+    max-width:960px;
+    background:#fff;
+    border:5px solid #ffb300;
+    border-radius:26px;
+    padding:16px;
+    box-shadow:0 14px 35px rgba(0,0,0,0.2);
+    text-align:center;
+  }
+  h1{color:#1a2a6c;font-size:clamp(1.3rem,2.6vw,2rem);margin-bottom:6px}
+  .subtitle{font-family:'Quicksand',sans-serif;color:#475569;font-size:0.95rem;margin-bottom:12px}
+
+  .selector-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    justify-content:center;
+    margin-bottom:12px;
+  }
+
+  .hud-bar{
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    background:#fff7e6;
+    border:3px solid #ff9a3d;
+    border-radius:16px;
+    padding:8px 14px;
+    margin-bottom:10px;
+    font-size:1.1rem;
+    color:#1a2a6c;
+  }
+
+  .canvas-wrap{
+    position:relative;
+    width:100%;
+    border-radius:18px;
+    overflow:hidden;
+    border:4px solid #1a2a6c;
+    background:#5c94fc;
+  }
+  canvas{
+    display:block;
+    width:100%;
+    height:auto;
+    aspect-ratio:16/9;
+    touch-action:manipulation;
+  }
+
+  .overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(15,23,42,0.72);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    color:#fff;
+    text-align:center;
+  }
+  .overlay.hidden{display:none}
+  .overlay h2{font-size:clamp(1.5rem,3vw,2.3rem);color:#fde047;margin-bottom:10px}
+  .overlay p{font-family:'Quicksand',sans-serif;font-size:1.05rem;max-width:520px;margin-bottom:18px;line-height:1.5}
+  .play-btn{
+    background:#22c55e;
+    color:#fff;
+    border:3px solid #fff;
+    font-family:'Fredoka',sans-serif;
+    font-size:1.25rem;
+    padding:12px 32px;
+    border-radius:30px;
+    cursor:pointer;
+    box-shadow:0 6px 0 #15803d;
+  }
+  .play-btn:active{transform:translateY(3px);box-shadow:0 3px 0 #15803d}
+
+  .mobile-controls{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:12px;
+    gap:12px;
+  }
+  .jump-btn{
+    flex:1;
+    background:#e63b12;
+    color:#fff;
+    border:none;
+    border-radius:20px;
+    padding:16px;
+    font-family:'Fredoka',sans-serif;
+    font-size:1.25rem;
+    box-shadow:0 5px 0 #991b1b;
+    cursor:pointer;
+  }
+  .jump-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #991b1b}
+  .sound-btn{
+    background:#0a6fc2;
+    color:#fff;
+    border:none;
+    border-radius:20px;
+    padding:16px 20px;
+    font-family:'Fredoka',sans-serif;
+    font-size:1.1rem;
+    box-shadow:0 5px 0 #1e3a8a;
+    cursor:pointer;
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <a href="index.html" class="pill-btn" data-en="← Taha &amp; Hakan Home" data-tr="← Ana Sayfaya Dön">← Taha &amp; Hakan Home</a>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a href="oyunlar.html" class="pill-btn" data-en="🎨 Coloring &amp; Games" data-tr="🎨 Boyama ve Oyunlar">🎨 Coloring &amp; Games</a>
+    <button class="pill-btn" id="langBtn" onclick="toggleLang()">Türkçe'ye Geç 🇹🇷</button>
+  </div>
+</div>
+
+<div class="game-card">
+  <h1 data-en="🍄 Super Taha &amp; Hakan Adventure!" data-tr="🍄 Süper Taha ve Hakan Macerası!">🍄 Super Taha &amp; Hakan Adventure!</h1>
+  <p class="subtitle" data-en="Jump over green pipes, hit mystery blocks, and collect gold coins &amp; stars!" data-tr="Yeşil boruların üzerinden zıpla, soru bloklarına vur, altın ve yıldızları topla!">Jump over green pipes, hit mystery blocks, and collect gold coins &amp; stars!</p>
+
+  <div class="selector-row">
+    <button class="pill-btn active" id="charTaha" onclick="selectChar('taha')">🧒 Taha (Red Cap / Kırmızı Şapka)</button>
+    <button class="pill-btn" id="charHakan" onclick="selectChar('hakan')">👶 Hakan (Blue Cap / Mavi Şapka)</button>
+    <button class="pill-btn active" id="modeEasy" onclick="selectMode('easy')" data-en="🌟 Little Kids Mode (Hakan 2+)" data-tr="🌟 Minikler Modu (Hakan 2+)">🌟 Little Kids Mode (Hakan 2+)</button>
+    <button class="pill-btn" id="modeHero" onclick="selectMode('hero')" data-en="🚀 Hero Mode (Taha 6+)" data-tr="🚀 Kahraman Modu (Taha 6+)">🚀 Hero Mode (Taha 6+)</button>
+  </div>
+
+  <div class="hud-bar">
+    <div>🪙 <span data-en="Coins" data-tr="Altın">Coins</span>: <b id="coinCount">0</b></div>
+    <div>⭐ <span data-en="Score" data-tr="Puan">Score</span>: <b id="scoreCount">0</b></div>
+    <div>🏆 <span data-en="Best" data-tr="Rekor">Best</span>: <b id="bestCount">0</b></div>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="gameCanvas" width="960" height="540"></canvas>
+    <div class="overlay" id="overlay">
+      <h2 id="overlayTitle" data-en="Ready for Adventure?" data-tr="Maceraya Hazır mısın?">Ready for Adventure?</h2>
+      <p id="overlayDesc" data-en="Press SPACE, UP ARROW, or tap JUMP! Double-jump in the air to reach high stars!" data-tr="BOŞLUK, YUKARI OK tuşuna bas veya ZIPLAMA butonuna dokun! Havadayken ikinci kez zıplayıp yüksek yıldızlara ulaşabilirsin!">Press SPACE, UP ARROW, or tap JUMP! Double-jump in the air to reach high stars!</p>
+      <button class="play-btn" id="startBtn" onclick="startGame()" data-en="▶ Start Game" data-tr="▶ Oyunu Başlat">▶ Start Game</button>
+    </div>
+  </div>
+
+  <div class="mobile-controls">
+    <button class="jump-btn" id="jumpBtn" onpointerdown="handleJump()" data-en="⬆️ JUMP! (Double Jump)" data-tr="⬆️ ZIPLA! (Çift Zıplama)">⬆️ JUMP! (Double Jump)</button>
+    <button class="sound-btn" id="soundBtn" onclick="toggleSound()">🔊 Sound: ON</button>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+
+let lang = 'en';
+let selectedChar = 'taha';
+let gameMode = 'easy';
+let soundOn = true;
+let gameRunning = false;
+let animId = null;
+
+let coins = 0;
+let score = 0;
+let best = Number(localStorage.getItem('th_mario_best') || 0);
+document.getElementById('bestCount').textContent = best;
+
+const GROUND_Y = 445;
+let frameCount = 0;
+let gameSpeed = 4.2;
+let bgScroll = 0;
+
+// Web Audio API Sound Effects (Retro Mario Style!)
+let audioCtx = null;
+function playTone(freq, type, duration, slideTo=null) {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, audioCtx.currentTime + duration);
+    gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch(e) {}
+}
+
+function sfxJump() { playTone(260, 'square', 0.18, 620); }
+function sfxCoin() { playTone(987, 'sine', 0.08); setTimeout(()=>playTone(1318, 'sine', 0.22), 70); }
+function sfxPower() { playTone(440, 'triangle', 0.1); setTimeout(()=>playTone(660, 'triangle', 0.1), 80); setTimeout(()=>playTone(880, 'triangle', 0.25), 160); }
+function sfxBonk() { playTone(220, 'sawtooth', 0.28, 80); }
+
+const player = {
+  x: 130,
+  y: GROUND_Y - 64,
+  w: 48,
+  h: 64,
+  vy: 0,
+  jumps: 0,
+  maxJumps: 2,
+  invincible: 0
+};
+
+let obstacles = [];
+let items = [];
+let clouds = [
+  {x: 120, y: 80, s: 1.0},
+  {x: 450, y: 120, s: 0.85},
+  {x: 780, y: 70, s: 1.15}
+];
+let hills = [
+  {x: 80, w: 180, h: 110},
+  {x: 460, w: 240, h: 145},
+  {x: 840, w: 190, h: 95}
+];
+let particles = [];
+
+function selectChar(c) {
+  selectedChar = c;
+  document.getElementById('charTaha').classList.toggle('active', c === 'taha');
+  document.getElementById('charHakan').classList.toggle('active', c === 'hakan');
+  if (!gameRunning) drawScene();
+}
+
+function selectMode(m) {
+  gameMode = m;
+  document.getElementById('modeEasy').classList.toggle('active', m === 'easy');
+  document.getElementById('modeHero').classList.toggle('active', m === 'hero');
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+  updateLangUI();
+}
+
+function toggleLang() {
+  lang = lang === 'en' ? 'tr' : 'en';
+  updateLangUI();
+}
+
+function updateLangUI() {
+  document.querySelectorAll('[data-en]').forEach(el => {
+    el.innerHTML = el.getAttribute(`data-${lang}`);
+  });
+  document.getElementById('langBtn').textContent = lang === 'en' ? "Türkçe'ye Geç 🇹🇷" : "Switch to English 🇬🇧";
+  document.getElementById('soundBtn').textContent = lang === 'en'
+    ? (soundOn ? '🔊 Sound: ON' : '🔇 Sound: OFF')
+    : (soundOn ? '🔊 Ses: AÇIK' : '🔇 Ses: KAPALI');
+}
+
+function startGame() {
+  coins = 0;
+  score = 0;
+  frameCount = 0;
+  gameSpeed = gameMode === 'easy' ? 4.0 : 5.4;
+  player.y = GROUND_Y - player.h;
+  player.vy = 0;
+  player.jumps = 0;
+  player.invincible = 0;
+  obstacles = [];
+  items = [];
+  particles = [];
+  updateHUD();
+  document.getElementById('overlay').classList.add('hidden');
+  gameRunning = true;
+  if (animId) cancelAnimationFrame(animId);
+  loop();
+}
+
+function handleJump() {
+  if (!gameRunning) return;
+  if (player.jumps < player.maxJumps) {
+    player.vy = player.jumps === 0 ? -15.5 : -13.5;
+    player.jumps++;
+    sfxJump();
+    spawnSparkles(player.x + 24, player.y + player.h, '#ffffff', 6);
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
+    e.preventDefault();
+    if (!gameRunning && !document.getElementById('overlay').classList.contains('hidden')) {
+      startGame();
+    } else {
+      handleJump();
+    }
+  }
+});
+
+function spawnSparkles(x, y, color, count=8) {
+  for (let i = 0; i < count; i++) {
+    particles.push({
+      x, y,
+      vx: (Math.random() - 0.5) * 6,
+      vy: (Math.random() - 0.8) * 6,
+      life: 24,
+      color
+    });
+  }
+}
+
+function spawnWave() {
+  const r = Math.random();
+  // Pipe obstacle
+  if (r < 0.55) {
+    const h = gameMode === 'easy' ? 54 : (58 + Math.floor(Math.random() * 28));
+    obstacles.push({
+      type: 'pipe',
+      x: canvas.width + 40,
+      y: GROUND_Y - h,
+      w: 58,
+      h: h
+    });
+    // Arc of coins above the pipe
+    for (let i = 0; i < 3; i++) {
+      items.push({
+        type: 'coin',
+        x: canvas.width + 25 + i * 36,
+        y: GROUND_Y - h - 65 - (i === 1 ? 24 : 0),
+        r: 15,
+        collected: false
+      });
+    }
+  } else if (r < 0.82) {
+    // Floating Question Block + Mushroom/Star reward
+    const bx = canvas.width + 50;
+    const by = GROUND_Y - 155;
+    items.push({
+      type: 'qblock',
+      x: bx,
+      y: by,
+      w: 46,
+      h: 46,
+      hit: false
+    });
+    items.push({
+      type: Math.random() < 0.5 ? 'mushroom' : 'star',
+      x: bx + 8,
+      y: by - 44,
+      r: 18,
+      collected: false
+    });
+  } else {
+    // Little Cute Goomba-style Chestnut Buddy (Can jump over OR stomp on top!)
+    obstacles.push({
+      type: 'buddy',
+      x: canvas.width + 40,
+      y: GROUND_Y - 40,
+      w: 42,
+      h: 40,
+      squashed: false
+    });
+  }
+}
+
+function updateHUD() {
+  document.getElementById('coinCount').textContent = coins;
+  document.getElementById('scoreCount').textContent = score;
+  if (score > best) {
+    best = score;
+    localStorage.setItem('th_mario_best', best);
+    document.getElementById('bestCount').textContent = best;
+  }
+}
+
+function update() {
+  frameCount++;
+  bgScroll += gameSpeed;
+
+  if (gameMode === 'hero' && frameCount % 480 === 0 && gameSpeed < 8.5) {
+    gameSpeed += 0.3;
+  }
+
+  // Player physics
+  player.vy += 0.72;
+  player.y += player.vy;
+  if (player.y >= GROUND_Y - player.h) {
+    player.y = GROUND_Y - player.h;
+    player.vy = 0;
+    player.jumps = 0;
+  }
+  if (player.invincible > 0) player.invincible--;
+
+  // Spawn obstacles/items
+  const spawnInterval = gameMode === 'easy' ? 125 : 95;
+  if (frameCount % spawnInterval === 0) {
+    spawnWave();
+  }
+
+  // Update Clouds & Hills
+  clouds.forEach(c => {
+    c.x -= gameSpeed * 0.25;
+    if (c.x < -140) c.x = canvas.width + 100;
+  });
+  hills.forEach(h => {
+    h.x -= gameSpeed * 0.45;
+    if (h.x + h.w < -40) h.x = canvas.width + 60;
+  });
+
+  // Update Items (Coins, Stars, Mushrooms, Q-Blocks)
+  items.forEach(it => {
+    it.x -= gameSpeed;
+    if (it.type === 'qblock') {
+      // Hit from below or touch
+      if (!it.hit &&
+          player.x + player.w > it.x && player.x < it.x + it.w &&
+          player.y < it.y + it.h && player.y + player.h > it.y) {
+        it.hit = true;
+        coins += 3;
+        score += 50;
+        sfxPower();
+        spawnSparkles(it.x + 23, it.y, '#fde047', 12);
+        updateHUD();
+      }
+    } else if (!it.collected) {
+      const cx = it.x;
+      const cy = it.y;
+      if (player.x + player.w > cx - it.r && player.x < cx + it.r &&
+          player.y + player.h > cy - it.r && player.y < cy + it.r) {
+        it.collected = true;
+        if (it.type === 'coin') {
+          coins += 1;
+          score += 10;
+          sfxCoin();
+          spawnSparkles(cx, cy, '#facc15', 8);
+        } else {
+          coins += 5;
+          score += 100;
+          player.invincible = 180;
+          sfxPower();
+          spawnSparkles(cx, cy, '#38bdf8', 14);
+        }
+        updateHUD();
+      }
+    }
+  });
+  items = items.filter(it => (it.x > -80) && !it.collected);
+
+  // Update Obstacles
+  for (let i = obstacles.length - 1; i >= 0; i--) {
+    const ob = obstacles[i];
+    ob.x -= gameSpeed;
+
+    if (ob.squashed) {
+      if (ob.x < -80) obstacles.splice(i, 1);
+      continue;
+    }
+
+    // Forgiving hitbox
+    const pad = 8;
+    const hit = (player.x + player.w - pad > ob.x + pad) &&
+                (player.x + pad < ob.x + ob.w - pad) &&
+                (player.y + player.h - pad > ob.y + pad) &&
+                (player.y + pad < ob.y + ob.h);
+
+    if (hit) {
+      // Stomp buddy from above!
+      if (ob.type === 'buddy' && player.vy > 0 && (player.y + player.h - player.vy) <= ob.y + 18) {
+        ob.squashed = true;
+        player.vy = -11;
+        score += 40;
+        sfxCoin();
+        spawnSparkles(ob.x + 20, ob.y + 20, '#fbbf24', 10);
+        updateHUD();
+      } else if (player.invincible > 0) {
+        // Star shield smashes right through!
+        obstacles.splice(i, 1);
+        score += 30;
+        sfxCoin();
+        spawnSparkles(ob.x + 20, ob.y + 20, '#fde047', 12);
+        updateHUD();
+      } else if (gameMode === 'easy') {
+        // Little Kids Mode (Hakan 2+): Never Game Over! Gentle bounce + cheer!
+        player.vy = -13;
+        player.invincible = 60;
+        sfxJump();
+        spawnSparkles(player.x + 24, player.y + 32, '#fde047', 10);
+      } else {
+        // Hero Mode (Taha 6+): End run & show score
+        sfxBonk();
+        gameOver();
+        return;
+      }
+    }
+
+    if (ob.x + ob.w < -60) {
+      obstacles.splice(i, 1);
+      score += 5;
+      updateHUD();
+    }
+  }
+
+  // Particles
+  particles.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.25;
+    p.life--;
+  });
+  particles = particles.filter(p => p.life > 0);
+}
+
+function gameOver() {
+  gameRunning = false;
+  const ov = document.getElementById('overlay');
+  ov.classList.remove('hidden');
+  document.getElementById('overlayTitle').textContent = lang === 'en'
+    ? `Great Run, ${selectedChar === 'taha' ? 'Taha' : 'Hakan'}! 🏆`
+    : `Harika Koşu, ${selectedChar === 'taha' ? 'Taha' : 'Hakan'}! 🏆`;
+  document.getElementById('overlayDesc').textContent = lang === 'en'
+    ? `You collected ${coins} coins and scored ${score} points! Want to play again?`
+    : `${coins} altın topladın ve ${score} puan kazandın! Tekrar oynamak ister misin?`;
+  document.getElementById('startBtn').textContent = lang === 'en' ? '↺ Play Again' : '↺ Tekrar Oyna';
+}
+
+function drawCloud(x, y, s) {
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.arc(x, y, 24*s, 0, Math.PI*2);
+  ctx.arc(x + 24*s, y - 8*s, 30*s, 0, Math.PI*2);
+  ctx.arc(x + 52*s, y, 22*s, 0, Math.PI*2);
+  ctx.fill();
+}
+
+function drawHill(h) {
+  ctx.fillStyle = '#2ea44f';
+  ctx.beginPath();
+  ctx.moveTo(h.x, GROUND_Y);
+  ctx.quadraticCurveTo(h.x + h.w/2, GROUND_Y - h.h*1.6, h.x + h.w, GROUND_Y);
+  ctx.fill();
+}
+
+function drawPipe(ob) {
+  // Pipe body
+  ctx.fillStyle = '#16a34a';
+  ctx.fillRect(ob.x + 4, ob.y + 18, ob.w - 8, ob.h - 18);
+  ctx.fillStyle = '#4ade80';
+  ctx.fillRect(ob.x + 10, ob.y + 18, 10, ob.h - 18);
+  ctx.strokeStyle = '#052e16';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(ob.x + 4, ob.y + 18, ob.w - 8, ob.h - 18);
+
+  // Pipe lip
+  ctx.fillStyle = '#22c55e';
+  ctx.fillRect(ob.x, ob.y, ob.w, 20);
+  ctx.strokeRect(ob.x, ob.y, ob.w, 20);
+}
+
+function drawPlayer() {
+  const x = player.x;
+  const y = player.y;
+  const isTaha = selectedChar === 'taha';
+  const mainColor = isTaha ? '#e63b12' : '#0a6fc2';
+  const overallColor = isTaha ? '#1d4ed8' : '#f59e0b';
+
+  ctx.save();
+  if (player.invincible > 0 && Math.floor(frameCount / 4) % 2 === 0) {
+    ctx.globalAlpha = 0.7;
+    ctx.shadowColor = '#fde047';
+    ctx.shadowBlur = 18;
+  }
+
+  // Overalls / Body
+  ctx.fillStyle = overallColor;
+  ctx.beginPath();
+  ctx.roundRect(x + 10, y + 30, 28, 24, 6);
+  ctx.fill();
+
+  // Shirt sleeves
+  ctx.fillStyle = mainColor;
+  ctx.fillRect(x + 6, y + 32, 8, 14);
+  ctx.fillRect(x + 34, y + 32, 8, 14);
+
+  // Yellow buttons
+  ctx.fillStyle = '#fde047';
+  ctx.beginPath();
+  ctx.arc(x + 17, y + 36, 3, 0, Math.PI*2);
+  ctx.arc(x + 31, y + 36, 3, 0, Math.PI*2);
+  ctx.fill();
+
+  // Shoes (running animation)
+  const step = gameRunning ? Math.sin(frameCount * 0.35) * 5 : 0;
+  ctx.fillStyle = '#78350f';
+  ctx.beginPath();
+  ctx.roundRect(x + 8 + step, y + 54, 14, 10, 4);
+  ctx.roundRect(x + 26 - step, y + 54, 14, 10, 4);
+  ctx.fill();
+
+  // Head
+  ctx.fillStyle = '#fed7aa';
+  ctx.beginPath();
+  ctx.arc(x + 24, y + 20, 14, 0, Math.PI*2);
+  ctx.fill();
+
+  // Eye & Smile
+  ctx.fillStyle = '#1e293b';
+  ctx.beginPath();
+  ctx.arc(x + 29, y + 18, 2.5, 0, Math.PI*2);
+  ctx.fill();
+  ctx.strokeStyle = '#9a3412';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(x + 27, y + 23, 5, 0.1, Math.PI * 0.8);
+  ctx.stroke();
+
+  // Mario-style Cap (Red for Taha, Blue for Hakan)
+  ctx.fillStyle = mainColor;
+  ctx.beginPath();
+  ctx.arc(x + 23, y + 13, 14, Math.PI, 0);
+  ctx.fill();
+  ctx.fillRect(x + 20, y + 10, 22, 5); // Visor
+
+  // Cap Initial (T or H)
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 10px Fredoka, sans-serif';
+  ctx.fillText(isTaha ? 'T' : 'H', x + 21, y + 11);
+
+  ctx.restore();
+}
+
+function drawScene() {
+  // Sky
+  ctx.fillStyle = '#5c94fc';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Sun
+  ctx.fillStyle = '#fde047';
+  ctx.beginPath();
+  ctx.arc(860, 75, 42, 0, Math.PI*2);
+  ctx.fill();
+
+  // Hills & Clouds
+  hills.forEach(drawHill);
+  clouds.forEach(c => drawCloud(c.x, c.y, c.s));
+
+  // Ground (Mario Brick/Grass Style)
+  ctx.fillStyle = '#22c55e';
+  ctx.fillRect(0, GROUND_Y, canvas.width, 18);
+  ctx.fillStyle = '#c2410c';
+  ctx.fillRect(0, GROUND_Y + 18, canvas.width, canvas.height - GROUND_Y - 18);
+
+  // Scrolling ground blocks
+  ctx.strokeStyle = '#7c2d12';
+  ctx.lineWidth = 3;
+  const tileW = 48;
+  const offset = bgScroll % tileW;
+  for (let gx = -offset; gx < canvas.width; gx += tileW) {
+    ctx.strokeRect(gx, GROUND_Y + 18, tileW, 38);
+    ctx.strokeRect(gx + 24, GROUND_Y + 56, tileW, 40);
+  }
+
+  // Items
+  items.forEach(it => {
+    if (it.type === 'coin') {
+      ctx.fillStyle = '#facc15';
+      ctx.beginPath();
+      ctx.ellipse(it.x, it.y, 11, 15, 0, 0, Math.PI*2);
+      ctx.fill();
+      ctx.strokeStyle = '#ca8a04';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+    } else if (it.type === 'qblock') {
+      ctx.fillStyle = it.hit ? '#94a3b8' : '#f59e0b';
+      ctx.fillRect(it.x, it.y, it.w, it.h);
+      ctx.strokeStyle = '#78350f';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(it.x, it.y, it.w, it.h);
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 26px Fredoka, sans-serif';
+      ctx.fillText(it.hit ? '✓' : '?', it.x + 15, it.y + 33);
+    } else if (it.type === 'mushroom') {
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath();
+      ctx.arc(it.x, it.y, 16, Math.PI, 0);
+      ctx.fill();
+      ctx.fillStyle = '#fef3c7';
+      ctx.fillRect(it.x - 9, it.y, 18, 12);
+      ctx.fillStyle = '#fff';
+      ctx.beginPath();
+      ctx.arc(it.x - 6, it.y - 7, 4, 0, Math.PI*2);
+      ctx.arc(it.x + 6, it.y - 7, 4, 0, Math.PI*2);
+      ctx.fill();
+    } else if (it.type === 'star') {
+      ctx.fillStyle = '#fde047';
+      ctx.font = '32px sans-serif';
+      ctx.fillText('⭐', it.x - 16, it.y + 10);
+    }
+  });
+
+  // Obstacles
+  obstacles.forEach(ob => {
+    if (ob.type === 'pipe') {
+      drawPipe(ob);
+    } else {
+      // Cute Chestnut Buddy
+      const h = ob.squashed ? 16 : ob.h;
+      const y = GROUND_Y - h;
+      ctx.fillStyle = '#92400e';
+      ctx.beginPath();
+      ctx.roundRect(ob.x, y, ob.w, h, 12);
+      ctx.fill();
+      if (!ob.squashed) {
+        ctx.fillStyle = '#fff';
+        ctx.beginPath();
+        ctx.arc(ob.x + 14, y + 16, 5, 0, Math.PI*2);
+        ctx.arc(ob.x + 28, y + 16, 5, 0, Math.PI*2);
+        ctx.fill();
+        ctx.fillStyle = '#000';
+        ctx.beginPath();
+        ctx.arc(ob.x + 13, y + 16, 2.5, 0, Math.PI*2);
+        ctx.arc(ob.x + 27, y + 16, 2.5, 0, Math.PI*2);
+        ctx.fill();
+      }
+    }
+  });
+
+  // Particles
+  particles.forEach(p => {
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 4, 0, Math.PI*2);
+    ctx.fill();
+  });
+
+  drawPlayer();
+}
+
+function loop() {
+  if (!gameRunning) return;
+  update();
+  drawScene();
+  animId = requestAnimationFrame(loop);
+}
+
+drawScene();
+</script>
+</body>
+</html>
