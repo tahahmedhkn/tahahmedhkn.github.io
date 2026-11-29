@@ -5,17 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Adventures & Trips</title>
 <style>
-body{
-  font-family:Arial,sans-serif;
-  margin:0;
-  padding:20px;
-  color:#333;
-  min-height:100vh;
-  background:linear-gradient(to bottom, #3aa5e0 0%, #6ec1f5 65%, #5cb85c 65%, #4caf50 100%);
-  background-attachment:fixed;
-}
-.wrap{max-width:800px;margin:auto;background:white;padding:25px;border-radius:20px}
-.card{background:white;padding:20px;border-radius:15px;margin:20px 0;text-align:center;border:2px dashed #ff9a3d}
+body{font-family:Arial,sans-serif;margin:0;padding:20px;color:#333;min-height:100vh;background:linear-gradient(to bottom, #3aa5e0 0%, #6ec1f5 65%, #5cb85c 65%, #4caf50 100%);background-attachment:fixed}
+.wrap{max-width:800px;margin:auto;background:white;padding:25px;border-radius:20px;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:20px 0}
+.card{background:#fff7e6;padding:15px;border-radius:15px;text-align:center;border:2px dashed #ff9a3d}
+.card img{width:100%;height:130px;object-fit:cover;border-radius:12px}
 .btn{display:inline-block;background:#2b6cb0;color:white;padding:12px 20px;border-radius:20px;text-decoration:none}
 </style>
 </head>
@@ -24,16 +18,19 @@ body{
 <h1>My Adventures & Trips</h1>
 <p>Wonderful places I visited, my nature discoveries and my most fun memories.</p>
 
-<div class="card"><p style="font-size:50px">🧳</p><h1>My Trips</h1><p>Places I visited with my family.</p><p><a href="#">See My Trips →</a></p></div>
+<div class="grid">
 
-<div class="card"><p style="font-size:50px">🌿</p><h1>Nature Explorations</h1><p>My nature discoveries and fun moments in nature.</p><p><a href="#">Explore Nature →</a></p></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600"><h2>🧳 My Trips</h2><p>Places I visited with my family.</p><p><a href="#">See My Trips →</a></p></div>
 
-<div class="card"><p style="font-size:50px">🌧️</p><h1>My Stories</h1><p>Fun stories from my adventures! Read them and join the fun.</p><p><a href="rain-story.html">Read The Rain Game Story 🌧️ →</a></p></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600"><h2>🌿 Nature Explorations</h2><p>My nature discoveries and fun moments in nature.</p><p><a href="#">Explore Nature →</a></p></div>
 
-<div class="card"><p style="font-size:50px">🕊️</p><h1>Humanity and Peace</h1><p>A long story about kindness, friendship and peace for all children of the world.</p><p><a href="peace-story.html">Read Humanity and Peace Story 🕊️ →</a></p></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1428592953211-077101b2021b?w=600"><h2>🌧️ My Stories</h2><p>Fun stories from my adventures!</p><p><a href="rain-story.html">Read The Rain Game Story 🌧️ →</a></p></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1509099863732-ef4bff19e808?w=600"><h2>🕊️ Humanity and Peace</h2><p>Kindness, friendship and peace for all children.</p><p><a href="peace-story.html">Read Humanity and Peace Story 🕊️ →</a></p></div>
+
+</div>
 
 <a class="btn" href="index.html">← Back to Home</a>
-
 </div>
 </body>
 </html>
