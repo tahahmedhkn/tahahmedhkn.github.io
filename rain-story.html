@@ -1,44 +1,436 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Rain Game - Taha Hakan</title>
-<style>
-body{font-family:Arial,sans-serif;max-width:800px;margin:0 auto;padding:20px;line-height:1.7;background:#fff8e7;color:#333}
-a{color:#007bff;text-decoration:none}
-img{width:100%;border-radius:15px;margin:20px 0}
-h1{text-align:center}
-h2{color:#ff8c00}
-.back{margin-bottom:20px;display:block}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Rain Game - Mine, Hakan &amp; Taha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-sky: #e0f2fe;
+      --card-bg: #ffffff;
+      --text-dark: #1e293b;
+      --accent-blue: #0284c7;
+      --accent-orange: #ea580c;
+      --border-soft: #bae6fd;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: linear-gradient(180deg, #7dd3fc 0%, #e0f2fe 50%, #dcfce7 100%);
+      font-family: 'Quicksand', sans-serif;
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .top-bar {
+      width: 100%;
+      max-width: 1040px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .home-link {
+      background: #ffffff;
+      color: var(--accent-blue);
+      text-decoration: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: 2px solid var(--border-soft);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+      transition: 0.2s;
+    }
+
+    .home-link:hover {
+      background: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      background: #ffffff;
+      border: 2px solid var(--accent-blue);
+      color: var(--accent-blue);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.9rem;
+      padding: 7px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .pill-btn.active, .pill-btn:hover {
+      background: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .book-stage {
+      width: 100%;
+      max-width: 1040px;
+      min-height: 540px;
+      background: var(--card-bg);
+      border-radius: 26px;
+      border: 4px solid #ffffff;
+      box-shadow: 0 18px 45px rgba(2, 132, 199, 0.18);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page {
+      display: none;
+      width: 100%;
+      flex: 1;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .page.active {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .visual-side {
+      width: 100%;
+      height: 100%;
+      min-height: 520px;
+      background: #f0f9ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .visual-side img {
+      width: 100%;
+      height: 100%;
+      max-height: 480px;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+
+    .text-side {
+      padding: 36px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .page-badge {
+      align-self: flex-start;
+      background: #fff7ed;
+      color: var(--accent-orange);
+      border: 1.5px solid #fed7aa;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.88rem;
+    }
+
+    .text-side h1, .text-side h2 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--accent-orange);
+      font-size: clamp(1.4rem, 2.3vw, 2rem);
+      line-height: 1.25;
+    }
+
+    .story-text {
+      font-size: clamp(1rem, 1.35vw, 1.15rem);
+      line-height: 1.65;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .speak-btn {
+      align-self: flex-start;
+      margin-top: 8px;
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      padding: 11px 22px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      box-shadow: 0 6px 15px rgba(22, 163, 74, 0.25);
+      transition: transform 0.15s;
+    }
+
+    .speak-btn:hover { transform: scale(1.04); }
+
+    .nav-bar {
+      width: 100%;
+      max-width: 1040px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+    }
+
+    .nav-btn {
+      background: #ffffff;
+      color: var(--accent-blue);
+      border: 2px solid var(--accent-blue);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      padding: 10px 24px;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .page-counter {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--text-dark);
+      font-size: 1.05rem;
+      background: rgba(255,255,255,0.8);
+      padding: 6px 16px;
+      border-radius: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .page.active { grid-template-columns: 1fr; }
+      .visual-side { min-height: 240px; max-height: 280px; padding: 14px; }
+      .text-side { padding: 22px; }
+    }
+  </style>
 </head>
 <body>
-<a class="back" href="index.html">← Back to Home</a>
-<h1>🌧️ The Rain Game 🌈</h1>
-<p style="text-align:center"><b>Mine, Hakan & Taha</b></p>
 
-<h2>1. A Sunny Day in the Park</h2>
-<img src="rain1.jpg">
-<p>When the sun broke through the clouds and painted the playground sand a warm yellow, the children's chirping had already filled the air. The creak of the swings mixed with the laughter sliding down the slide, everything looked like an ordinary summer day.</p>
-<p>Mine was on her favorite seesaw with her friend Hakan. "Higher!" she shouted, her feet swinging in the air. Right at that moment, the sky darkened a little. The sun seemed to hide behind a thin tulle curtain. The first drop fell on Hakan's nose. He looked up in surprise.</p>
+  <div class="top-bar">
+    <div class="nav-links">
+      <a href="index.html" class="home-link" data-en="← Home" data-tr="← Ana Sayfa">← Home</a>
+      <a href="kesfet.html" class="home-link" data-en="🚀 Adventures" data-tr="🚀 Maceralar">🚀 Adventures</a>
+    </div>
+    <div class="controls-group">
+      <button class="pill-btn" id="speedBtn" onclick="toggleSpeed()">Speed: Normal (1.0x)</button>
+      <button class="pill-btn" id="autoBtn" onclick="toggleAutoRead()">Auto Read: OFF</button>
+      <button class="pill-btn" id="langBtn" onclick="toggleLanguage()">Türkçe'ye Geç 🇹🇷</button>
+    </div>
+  </div>
 
-<h2>2. The Rain Begins</h2>
-<img src="rain2.jpg">
-<p>Then one more drop... and one more. A thin, cool, drizzling rain began. The adults called out, "Come on kids, we're going home!" But none of the children wanted to leave the park.</p>
-<p>"It's raining!" shouted Taha with joy, opening his arms wide and spinning around. The sandpit turned into tiny craters. The swing seat looked wet and shiny. Mine stuck out her tongue trying to catch the raindrops. "It tastes good!" she said laughing.</p>
-<p>Mine and her friend got off the seesaw and started jumping in the rain. With every jump, the water droplets splashing from under their feet sparkled like tiny glass beads. Their wet hair stuck to their foreheads, but there was only pure joy in their eyes. For them, the rain was not an obstacle, it was a brand new part of the game.</p>
+  <div class="book-stage">
+    <!-- COVER -->
+    <div class="page active">
+      <div class="visual-side"><img src="rain1.jpg" alt="The Rain Game Cover"></div>
+      <div class="text-side">
+        <span class="page-badge" data-en="Adventure Story • Mine, Hakan & Taha" data-tr="Macera Hikayesi • Mine, Hakan ve Taha">Adventure Story • Mine, Hakan &amp; Taha</span>
+        <h1 data-en="🌧️ The Rain Game 🌈" data-tr="🌧️ Yağmur Oyunu 🌈">🌧️ The Rain Game 🌈</h1>
+        <p class="story-text" data-en="How a sunny afternoon in the park turned into a magical drizzling rain and rainbows dancing in puddles!"
+           data-tr="Parktaki güneşli bir öğleden sonranın nasıl sihirli bir çiseleyen yağmura ve su birikintilerinde dans eden gökkuşaklarına dönüştüğünün hikayesi!">
+          How a sunny afternoon in the park turned into a magical drizzling rain and rainbows dancing in puddles!
+        </p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <button class="speak-btn" onclick="changePage(1)" data-en="Start Reading →" data-tr="Okumaya Başla →">Start Reading →</button>
+          <button class="pill-btn" onclick="speakCurrentPage()" data-en="🔊 Listen Intro" data-tr="🔊 Tanıtımı Dinle">🔊 Listen Intro</button>
+        </div>
+      </div>
+    </div>
 
-<h2>3. Dancing in Puddles</h2>
-<img src="rain3.jpg">
-<p>After a while, the drizzling rain stopped, gently pulling away just as it had come. The sun came out from behind the clouds to warm the wet world again. Puddles were shining everywhere. The children gathered around the biggest puddle.</p>
-<p>"Who can splash the highest?" asked Hakan. One by one, they jumped as hard as they could and stepped into the puddle. The splashing water shimmered in rainbow colors. Laughter echoed in the park. They built castles from wet sand, and the wet slide promised a faster and more fun ride than usual.</p>
+    <!-- CHAPTER 1 -->
+    <div class="page">
+      <div class="visual-side"><img src="rain1.jpg" alt="A Sunny Day in the Park"></div>
+      <div class="text-side">
+        <span class="page-badge" data-en="Chapter 1 of 4" data-tr="Bölüm 1 / 4">Chapter 1 of 4</span>
+        <h2 data-en="1. A Sunny Day in the Park" data-tr="1. Parkta Güneşli Bir Gün">1. A Sunny Day in the Park</h2>
+        <p class="story-text" data-en="When the sun broke through the clouds and painted the playground sand a warm yellow, the children's chirping had already filled the air. Mine was on her favorite seesaw with her friend Hakan. 'Higher!' she shouted, her feet swinging in the air. Right at that moment, the sky darkened a little. The first drop fell on Hakan's nose. He looked up in surprise."
+           data-tr="Güneş bulutların arasından sıyrılıp oyun parkının kumlarını sıcak bir sarıya boyadığında çocukların cıvıltısı havayı doldurmuştu bile. Mine, arkadaşı Hakan ile en sevdiği tahterevallideydi. 'Daha yükseğe!' diye bağırdı. Tam o anda gökyüzü biraz karardı ve ilk yağmur damlası Hakan'ın burnuna düştü. Şaşkınlıkla yukarı baktı.">
+          When the sun broke through the clouds and painted the playground sand a warm yellow, the children's chirping had already filled the air. Mine was on her favorite seesaw with her friend Hakan. 'Higher!' she shouted, her feet swinging in the air. Right at that moment, the sky darkened a little. The first drop fell on Hakan's nose. He looked up in surprise.
+        </p>
+        <button class="speak-btn" onclick="speakCurrentPage()" data-en="🔊 Read Aloud" data-tr="🔊 Sesli Oku">🔊 Read Aloud</button>
+      </div>
+    </div>
 
-<h2>4. A Magical Sunset</h2>
-<img src="rain4.jpg">
-<p>Mothers and fathers watched them from the edge of the park, smiling as they remembered their own childhood memories. They admired how the children could turn such a simple rain into such great happiness.</p>
-<p>As the sun began to set, the children returned to their families wet but with huge smiles on their faces. Now they had a wonderful story to tell at school the next day: how a sunny day magically turned into a drizzling rain, and how it turned into rainbows dancing in puddles. That day, the best game played in the park was the rain itself.</p>
+    <!-- CHAPTER 2 -->
+    <div class="page">
+      <div class="visual-side"><img src="rain2.jpg" alt="The Rain Begins"></div>
+      <div class="text-side">
+        <span class="page-badge" data-en="Chapter 2 of 4" data-tr="Bölüm 2 / 4">Chapter 2 of 4</span>
+        <h2 data-en="2. The Rain Begins" data-tr="2. Yağmur Başlıyor">2. The Rain Begins</h2>
+        <p class="story-text" data-en="A thin, cool, drizzling rain began. 'It's raining!' shouted Taha with joy, opening his arms wide and spinning around. Mine stuck out her tongue trying to catch the raindrops. Mine and her friend got off the seesaw and started jumping in the rain. With every jump, the water droplets sparkled like tiny glass beads. For them, the rain was a brand new part of the game."
+           data-tr="İnce, serin bir yağmur çiselemeye başladı. Taha kollarını iki yana açıp etrafında dönerek sevinçle bağırdı: 'Yağmur yağıyor!' Mine yağmur damlalarını yakalamaya çalışıyordu. Tahterevalliden inip yağmurun altında zıplamaya başladılar. Her zıplayışta su damlaları minik cam boncuklar gibi parlıyordu. Yağmur onlar için oyunun yepyeni bir parçasıydı.">
+          A thin, cool, drizzling rain began. 'It's raining!' shouted Taha with joy, opening his arms wide and spinning around. Mine stuck out her tongue trying to catch the raindrops. Mine and her friend got off the seesaw and started jumping in the rain. With every jump, the water droplets sparkled like tiny glass beads. For them, the rain was a brand new part of the game.
+        </p>
+        <button class="speak-btn" onclick="speakCurrentPage()" data-en="🔊 Read Aloud" data-tr="🔊 Sesli Oku">🔊 Read Aloud</button>
+      </div>
+    </div>
 
-<br><a href="index.html">← Back to Home</a>
+    <!-- CHAPTER 3 -->
+    <div class="page">
+      <div class="visual-side"><img src="rain3.jpg" alt="Dancing in Puddles"></div>
+      <div class="text-side">
+        <span class="page-badge" data-en="Chapter 3 of 4" data-tr="Bölüm 3 / 4">Chapter 3 of 4</span>
+        <h2 data-en="3. Dancing in Puddles" data-tr="3. Su Birikintilerinde Dans">3. Dancing in Puddles</h2>
+        <p class="story-text" data-en="After a while, the drizzling rain stopped and the sun came out to warm the wet world again. Puddles were shining everywhere. 'Who can splash the highest?' asked Hakan. One by one, they jumped into the biggest puddle. The splashing water shimmered in rainbow colors, and laughter echoed in the park."
+           data-tr="Bir süre sonra çiseleyen yağmur durdu ve güneş ıslak dünyayı yeniden ısıtmak için bulutların arasından çıktı. Her yerde su birikintileri parlıyordu. Hakan sordu: 'Kim en yükseğe su sıçratabilir?' Sırayla en büyük su birikintisine zıpladılar. Sıçrayan sular gökkuşağı renklerinde parladı ve parkta kahkahalar yankılandı.">
+          After a while, the drizzling rain stopped and the sun came out to warm the wet world again. Puddles were shining everywhere. 'Who can splash the highest?' asked Hakan. One by one, they jumped into the biggest puddle. The splashing water shimmered in rainbow colors, and laughter echoed in the park.
+        </p>
+        <button class="speak-btn" onclick="speakCurrentPage()" data-en="🔊 Read Aloud" data-tr="🔊 Sesli Oku">🔊 Read Aloud</button>
+      </div>
+    </div>
+
+    <!-- CHAPTER 4 -->
+    <div class="page">
+      <div class="visual-side"><img src="rain4.jpg" alt="A Magical Sunset"></div>
+      <div class="text-side">
+        <span class="page-badge" data-en="Chapter 4 of 4" data-tr="Bölüm 4 / 4">Chapter 4 of 4</span>
+        <h2 data-en="4. A Magical Sunset" data-tr="4. Sihirli Bir Gün Batımı">4. A Magical Sunset</h2>
+        <p class="story-text" data-en="Mothers and fathers watched them from the edge of the park, smiling as they remembered their own childhood memories. As the sun began to set, the children returned to their families wet but with huge smiles on their faces. That day, the best game played in the park was the rain itself."
+           data-tr="Anne ve babalar parkın kenarından kendi çocukluk anılarını hatırlayarak gülümseyerek onları izledi. Güneş batmaya başlarken çocuklar ailelerinin yanına ıslanmış ama yüzlerinde kocaman gülümsemelerle döndüler. O gün parkta oynanan en güzel oyun yağmurun ta kendisiydi.">
+          Mothers and fathers watched them from the edge of the park, smiling as they remembered their own childhood memories. As the sun began to set, the children returned to their families wet but with huge smiles on their faces. That day, the best game played in the park was the rain itself.
+        </p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;">
+          <button class="speak-btn" onclick="speakCurrentPage()" data-en="🔊 Read Aloud" data-tr="🔊 Sesli Oku">🔊 Read Aloud</button>
+          <button class="pill-btn" onclick="goToPage(0)" data-en="↺ Read Again" data-tr="↺ Baştan Oku">↺ Read Again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-bar">
+    <button class="nav-btn" id="prevBtn" onclick="changePage(-1)" disabled>← Previous</button>
+    <div class="page-counter" id="pageCounter">Cover</div>
+    <button class="nav-btn" id="nextBtn" onclick="changePage(1)">Next →</button>
+  </div>
+
+  <script>
+    let currentPage = 0;
+    let currentLang = 'en';
+    let speechRate = 1.0;
+    let autoRead = false;
+
+    const pages = document.querySelectorAll('.page');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const pageCounter = document.getElementById('pageCounter');
+    const langBtn = document.getElementById('langBtn');
+    const speedBtn = document.getElementById('speedBtn');
+    const autoBtn = document.getElementById('autoBtn');
+
+    function updateUI() {
+      pages.forEach((p, idx) => p.classList.toggle('active', idx === currentPage));
+      prevBtn.disabled = currentPage === 0;
+      nextBtn.disabled = currentPage === pages.length - 1;
+
+      if (currentLang === 'en') {
+        prevBtn.textContent = '← Previous';
+        nextBtn.textContent = 'Next →';
+        langBtn.textContent = "Türkçe'ye Geç 🇹🇷";
+        speedBtn.textContent = speechRate === 1.0 ? 'Speed: Normal (1.0x)' : 'Speed: Slow (0.8x)';
+        autoBtn.textContent = autoRead ? 'Auto Read: ON' : 'Auto Read: OFF';
+        pageCounter.textContent = currentPage === 0 ? 'Cover' : `Chapter ${currentPage} of 4`;
+      } else {
+        prevBtn.textContent = '← Önceki';
+        nextBtn.textContent = 'Sonraki →';
+        langBtn.textContent = 'Switch to English 🇬🇧';
+        speedBtn.textContent = speechRate === 1.0 ? 'Hız: Normal (1.0x)' : 'Hız: Yavaş (0.8x)';
+        autoBtn.textContent = autoRead ? 'Otomatik Oku: AÇIK' : 'Otomatik Oku: KAPALI';
+        pageCounter.textContent = currentPage === 0 ? 'Kapak' : `Bölüm ${currentPage} / 4`;
+      }
+      autoBtn.classList.toggle('active', autoRead);
+    }
+
+    function goToPage(index) {
+      window.speechSynthesis.cancel();
+      currentPage = index;
+      updateUI();
+      if (autoRead) speakCurrentPage();
+    }
+
+    function changePage(step) {
+      const target = currentPage + step;
+      if (target >= 0 && target < pages.length) {
+        goToPage(target);
+      }
+    }
+
+    function toggleLanguage() {
+      window.speechSynthesis.cancel();
+      currentLang = currentLang === 'en' ? 'tr' : 'en';
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.textContent = el.getAttribute(`data-${currentLang}`);
+      });
+      updateUI();
+    }
+
+    function toggleSpeed() {
+      speechRate = speechRate === 1.0 ? 0.8 : 1.0;
+      updateUI();
+    }
+
+    function toggleAutoRead() {
+      autoRead = !autoRead;
+      updateUI();
+      if (autoRead) speakCurrentPage();
+      else window.speechSynthesis.cancel();
+    }
+
+    function speakCurrentPage() {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const activePage = pages[currentPage];
+      const title = activePage.querySelector('h1, h2')?.textContent || '';
+      const body = activePage.querySelector('.story-text')?.textContent || '';
+      const utterance = new SpeechSynthesisUtterance(`${title}. ${body}`);
+      utterance.lang = currentLang === 'en' ? 'en-US' : 'tr-TR';
+      utterance.rate = speechRate;
+
+      utterance.onend = () => {
+        if (autoRead && currentPage < pages.length - 1) {
+          setTimeout(() => changePage(1), 900);
+        }
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') changePage(1);
+      if (e.key === 'ArrowLeft') changePage(-1);
+    });
+
+    updateUI();
+  </script>
 </body>
 </html>
