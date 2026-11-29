@@ -1,93 +1,488 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Humanity and Peace - Taha Hakan</title>
-<style>
-body{font-family:Arial,sans-serif;background:#eaf6ff;margin:0;padding:20px;color:#333}
-.wrap{max-width:800px;margin:auto;background:white;padding:25px;border-radius:20px}
-h1{text-align:center;color:#2b6cb0}
-h2{color:#e67e22;margin-top:30px}
-p{font-size:18px;line-height:1.8}
-img{width:100%;border-radius:15px;margin:15px 0}
-.btn{display:inline-block;background:#2b6cb0;color:white;padding:12px 20px;border-radius:20px;text-decoration:none}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Rain Game - Mine, Hakan &amp; Taha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #4db2e8;
+      font-family: 'Quicksand', sans-serif;
+      color: #333;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 210px;
+    }
+
+    /* Ana Sayfa İle Birebir Aynı Arka Plan Öğeleri */
+    .sun {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      width: 110px;
+      height: 110px;
+      background: #ffc93c;
+      border-radius: 50%;
+      box-shadow: 0 0 0 15px rgba(255, 201, 60, .35);
+      z-index: 0;
+    }
+    .cloud {
+      position: fixed;
+      background: #fff;
+      border-radius: 50px;
+      padding: 20px 40px;
+      z-index: 0;
+      opacity: .95;
+    }
+    .cloud1 { top: 60px; left: 30%; }
+    .cloud2 { top: 40px; right: 10%; }
+    .balloon {
+      position: fixed;
+      top: 120px;
+      right: 60px;
+      font-size: 60px;
+      z-index: 0;
+    }
+    .grass {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 180px;
+      background: #3db83d;
+      z-index: 0;
+      border-top: 10px solid #4ec94e;
+    }
+
+    /* Üst Kontrol Çubuğu */
+    .top-bar {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1000px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .nav-links, .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .topbtn {
+      display: inline-block;
+      background: #fff;
+      border: 2px solid #ffb300;
+      padding: 8px 16px;
+      border-radius: 25px;
+      text-decoration: none;
+      color: #1a2a6c;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 0.92rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transition: 0.2s;
+    }
+    .topbtn:hover { background: #fff7e6; transform: translateY(-1px); }
+
+    .pill-btn {
+      background: #fff;
+      border: 2px solid #ff8a00;
+      color: #1a2a6c;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.9rem;
+      padding: 7px 14px;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transition: 0.2s;
+    }
+    .pill-btn.active, .pill-btn:hover {
+      background: #ff8a00;
+      color: #fff;
+    }
+
+    /* Ana Kitap Kartı (Ana Sayfa .card Stiliyle Birebir Uyumlu) */
+    .book-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1000px;
+      background: #fff7e6;
+      border: 4px solid #ffb300;
+      border-radius: 25px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+      overflow: hidden;
+    }
+
+    .page {
+      display: none;
+      width: 100%;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .page.active {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      min-height: 490px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.99); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Sol Görsel Alanı (Arka Planla Yumuşak Geçişli, Beyaz Kutu Yok) */
+    .visual-side {
+      width: 100%;
+      height: 100%;
+      min-height: 490px;
+      background: #fff7e6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .visual-side img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1) 84%, rgba(0,0,0,0) 100%);
+      mask-image: linear-gradient(to right, rgba(0,0,0,1) 84%, rgba(0,0,0,0) 100%);
+    }
+
+    /* Sağ Okuma Alanı (Kartın Sıcak Krem Rengiyle Tek Parça) */
+    .text-side {
+      padding: 36px 40px;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .badge {
+      align-self: flex-start;
+      background: #e85d04;
+      color: #fff;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.88rem;
+    }
+
+    .text-side h1, .text-side h2 {
+      font-family: 'Fredoka', sans-serif;
+      color: #1a2a6c;
+      font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+      line-height: 1.25;
+    }
+
+    .story-text {
+      font-size: clamp(1rem, 1.3vw, 1.14rem);
+      line-height: 1.65;
+      color: #333;
+      font-weight: 600;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .action-btn {
+      background: #1a9e4a;
+      color: #fff;
+      border: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      padding: 11px 22px;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(26, 158, 74, 0.25);
+      transition: transform 0.15s, background 0.2s;
+    }
+    .action-btn:hover { background: #15803d; transform: scale(1.03); }
+
+    /* Alt Navigasyon */
+    .nav-bar {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1000px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+    }
+
+    .nav-btn {
+      background: #fff;
+      color: #1a2a6c;
+      border: 3px solid #ffb300;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      padding: 10px 24px;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      transition: 0.2s;
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: #ffb300;
+      color: #fff;
+    }
+    .nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .page-counter {
+      background: #fff;
+      border: 3px solid #ffb300;
+      padding: 8px 22px;
+      border-radius: 25px;
+      font-family: 'Fredoka', sans-serif;
+      color: #1a2a6c;
+      font-size: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    @media (max-width: 768px) {
+      .page.active { grid-template-columns: 1fr; min-height: auto; }
+      .visual-side { min-height: 260px; max-height: 310px; }
+      .visual-side img {
+        -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 82%, rgba(0,0,0,0) 100%);
+        mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 82%, rgba(0,0,0,0) 100%);
+      }
+      .text-side { padding: 24px; }
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-<h1>🕊️ Humanity and Peace 🌍</h1>
-<p><b>By Mine, Hakan & Taha</b></p>
-<img src="https://images.unsplash.com/photo-1542810634-71277d95dcbb?w=900" alt="Children holding hands for peace">
 
-<h2>1. A New Neighbour</h2>
-<img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=900" alt="New house">
-<p>One sunny morning in their neighbourhood, Mine, Hakan and Taha noticed something different. A moving truck had stopped in front of the empty house at the end of the street. A family was getting out of the truck. They looked tired, and they carried only a few bags.</p>
-<p>There was a mother, a father, and two children - a girl about Mine's age and a little boy. The little boy was holding a small teddy bear very tightly. He looked scared.</p>
-<p>"Who are they?" whispered Hakan. "I have never seen them before."</p>
-<p>"Maybe they are new neighbours," said Mine with a smile. "Let's go and say hello!"</p>
-<p>Taha was a little shy. "But we don't know them. What if they don't want to talk?"</p>
-<p>Mine shook her head. "When someone is new, they need a friend the most. Come on!"</p>
-<p>The three friends walked to the new house. The girl was sitting on a box, looking at the ground. Mine went first.</p>
-<p>"Hello! My name is Mine. Welcome to our street!"</p>
-<p>The girl looked up slowly. Her eyes were full of sadness, but she smiled a little. "Hello. My name is Leyla. This is my brother Emir."</p>
-<p>"I am Hakan, and this is Taha," said Hakan. "Do you need help?"</p>
-<p>Leyla's mother came out. "Thank you, children. You are very kind. We came from far away. We had to leave our home because there was no peace there."</p>
-<p>Taha did not understand. "No peace? What does that mean?"</p>
-<p>The mother sighed. "It means people were fighting, and it was not safe for children to play outside. So we came here to find a peaceful place."</p>
-<p>The three friends looked at each other. They could not imagine a place where children could not play in the park. Their hearts felt heavy.</p>
+  <!-- Ana Sayfadaki Güneş, Bulutlar, Balon ve Çimen Arka Planı -->
+  <div class="sun"></div>
+  <div class="cloud cloud1"></div>
+  <div class="cloud cloud2"></div>
+  <div class="balloon">🎈</div>
+  <div class="grass"></div>
 
-<h2>2. A Small Kindness</h2>
-<img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=900" alt="Children playing with toys">
-<p>That evening, Mine, Hakan and Taha talked to their families. They told them about Leyla and Emir.</p>
-<p>"They have almost nothing," said Mine. "Emir only has one teddy bear."</p>
-<p>"We have to help them," said Hakan. "That's what humanity means, right? Helping people even if we don't know them."</p>
-<p>The next day, the three friends made a plan. They collected some of their own toys, books and clothes that were still good but they did not use anymore. Mine brought a beautiful story book. Hakan brought a football. Taha brought his favourite toy car, even though it was hard to give it away.</p>
-<p>"Are you sure?" asked Mine. "You love that car."</p>
-<p>Taha nodded. "If I was Emir, I would want someone to share with me too."</p>
-<p>They knocked on Leyla's door and gave them the bag. Leyla's eyes became bright like stars. Emir hugged the toy car and laughed for the first time. That laugh was the best gift in the world.</p>
-<p>"Thank you," said Leyla, and she hugged Mine. "You are the first friends we made here."</p>
-<p>From that day, Leyla and Emir were not strangers anymore. They were friends.</p>
+  <div class="top-bar">
+    <div class="nav-links">
+      <a href="index.html" class="topbtn" data-en="← Home" data-tr="← Ana Sayfa">← Home</a>
+      <a href="kesfet.html" class="topbtn" data-en="🚀 Adventures" data-tr="🚀 Maceralar">🚀 Adventures</a>
+    </div>
+    <div class="controls-group">
+      <button class="pill-btn" id="speedBtn" onclick="toggleSpeed()">Speed: Normal (1.0x)</button>
+      <button class="pill-btn" id="autoBtn" onclick="toggleAutoRead()">Auto Read: OFF</button>
+      <button class="pill-btn" id="langBtn" onclick="toggleLanguage()">Türkçe'ye Geç 🇹🇷</button>
+    </div>
+  </div>
 
-<h2>3. The Big Fight at School</h2>
-<img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900" alt="School children">
-<p>A few days later, at school, something sad happened. Two boys in their class started to fight over a ball. They were shouting, pushing each other, and other children were just watching and laughing.</p>
-<p>Mine stepped forward. "Stop! Fighting never solves anything!"</p>
-<p>Hakan took the ball gently. "We can play together. There is a big playground for everyone."</p>
-<p>Taha said, "If we fight, everyone feels bad. If we share, everyone feels happy."</p>
-<p>The teacher came and smiled. "Mine, Hakan and Taha are right. In our school, we solve problems with words, not with fists. We listen to each other."</p>
-<p>The two boys felt ashamed. They said sorry to each other and shook hands. Then all the children played football together, and it was much more fun than fighting.</p>
-<p>That night, Taha asked his father, "Baba, why do people fight in the world if it makes everyone sad?"</p>
-<p>His father said, "Sometimes people forget that we are all one family. We have different languages, different colours, different countries, but our hearts are the same. Humanity means remembering that."</p>
-<p>Taha thought about this for a long time.</p>
+  <div class="book-card">
+    <!-- KAPAK -->
+    <div class="page active">
+      <div class="visual-side"><img src="rain1.jpg" alt="The Rain Game Cover"></div>
+      <div class="text-side">
+        <span class="badge" data-en="Adventure Story • Mine, Hakan & Taha" data-tr="Macera Hikayesi • Mine, Hakan ve Taha">Adventure Story • Mine, Hakan &amp; Taha</span>
+        <h1 data-en="🌧️ The Rain Game 🌈" data-tr="🌧️ Yağmur Oyunu 🌈">🌧️ The Rain Game 🌈</h1>
+        <p class="story-text" data-en="How a sunny afternoon in the park turned into a magical drizzling rain and rainbows dancing in puddles!"
+           data-tr="Parkta güneşli bir öğleden sonranın nasıl sihirli bir çiseleyen yağmura ve su birikintilerinde dans eden gökkuşaklarına dönüştüğünün hikayesi!">
+          How a sunny afternoon in the park turned into a magical drizzling rain and rainbows dancing in puddles!
+        </p>
+        <div class="btn-row">
+          <button class="action-btn" onclick="changePage(1)" data-en="Start Reading →" data-tr="Okumaya Başla →">Start Reading →</button>
+          <button class="pill-btn" onclick="speakCurrentPage()" data-en="🔊 Listen Intro" data-tr="🔊 Tanıtımı Dinle">🔊 Listen Intro</button>
+        </div>
+      </div>
+    </div>
 
-<h2>4. The Peace Day Project</h2>
-<img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=900" alt="Children drawing and painting">
-<p>The teacher gave the class a special homework: "Prepare a Peace Day project. Show us what peace means to you."</p>
-<p>Mine, Hakan, Taha and Leyla decided to work together. Leyla was very good at drawing. She drew a big world with children from all countries holding hands around it. There were children with different clothes, different skin colours, all smiling.</p>
-<p>Mine wrote a poem:</p>
-<p><i>"Peace is sharing your bread,<br>Peace is a kind word said,<br>Peace is helping a friend in need,<br>Peace is planting a tiny seed."</i></p>
-<p>Hakan made a big poster that said: "NO WAR, ONLY LOVE". Taha made paper doves, white doves for peace, and wrote on each one: "We are all friends."</p>
-<p>Emir, even though he was small, painted a rainbow. "Rainbow is for everyone," he said.</p>
-<p>On Peace Day, they showed their project to the whole school. Everyone clapped. The principal said, "This is the most beautiful project. Because peace does not start with big leaders. Peace starts with small children like you, in your street, in your school, in your heart."</p>
-<p>Leyla stood up, a little nervous, but brave. "In my old home, there was no peace. I could not go to school. I was scared every night. But here, I found friends. You showed me that humanity is still alive. Thank you for giving us peace."</p>
-<p>The whole hall was silent. Then everyone stood up and clapped. Some teachers even had tears in their eyes.</p>
+    <!-- BÖLÜM 1 -->
+    <div class="page">
+      <div class="visual-side"><img src="rain1.jpg" alt="A Sunny Day in the Park"></div>
+      <div class="text-side">
+        <span class="badge" data-en="Chapter 1 of 4" data-tr="Bölüm 1 / 4">Chapter 1 of 4</span>
+        <h2 data-en="1. A Sunny Day in the Park" data-tr="1. Parkta Güneşli Bir Gün">1. A Sunny Day in the Park</h2>
+        <p class="story-text" data-en="When the sun broke through the clouds and painted the playground sand a warm yellow, the children's chirping had already filled the air. Mine was on her favorite seesaw with her friend Hakan. “Higher!” she shouted. Right at that moment, the sky darkened a little, and the first drop fell on Hakan's nose. He looked up in surprise."
+           data-tr="Güneş bulutların arasından sıyrılıp parkın kumlarını sıcak bir sarıya boyadığında, çocukların neşeli sesleri havayı doldurmuştu bile. Mine en sevdiği tahterevallide arkadaşı Hakan ile oynuyordu. “Daha yükseğe!” diye bağırdı. Tam o anda gökyüzü biraz karardı ve ilk yağmur damlası Hakan’ın burnuna düştü. Şaşkınlıkla yukarı baktı.">
+          When the sun broke through the clouds and painted the playground sand a warm yellow, the children's chirping had already filled the air. Mine was on her favorite seesaw with her friend Hakan. “Higher!” she shouted. Right at that moment, the sky darkened a little, and the first drop fell on Hakan's nose. He looked up in surprise.
+        </p>
+        <div class="btn-row">
+          <button class="action-btn" onclick="speakCurrentPage()" data-en="🔊 Read Aloud" data-tr="🔊 Sesli Oku">🔊 Read Aloud</button>
+        </div>
+      </div>
+    </div>
 
-<h2>5. A Promise for the World</h2>
-<img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=900" alt="Planting a tree">
-<p>After school, all the children went to the park. They planted a small tree together and called it "The Peace Tree". They put a sign next to it: "Let this tree grow like our friendship. Let peace grow in the whole world."</p>
-<p>Mine said, "Let's make a promise. We will never be cruel to anyone. We will always help."</p>
-<p>Hakan said, "We will share what we have, even if it's small."</p>
-<p>Taha said, "We will listen before we get angry."</p>
-<p>Leyla said, "And we will welcome everyone, because everyone deserves a safe home."</p>
-<p>Emir shouted, "And we will play together forever!"</p>
-<p>All the children laughed and held hands around the Peace Tree.</p>
-<p>As the sun went down, the sky turned orange and pink. The birds were singing. The world felt peaceful.</p>
-<p>That night, Mine wrote in her diary: "Today I learned that humanity is not a big word in a book. Humanity is giving your toy to a sad child. Humanity is saying hello to a new neighbour. Humanity is stopping a fight. Peace is not just no war. Peace is love, sharing, kindness and friendship. If every child in the world does one kind act, the whole world will become peaceful."</p>
-<p>And that is true. Peace begins with you. With one smile. With one kind word. With one helping hand.</p>
-<p><b>Will you be a peace hero too? 🕊️</b></p>
+    <!-- BÖLÜM 2 -->
+    <div class="page">
+      <div class="visual-side"><img src="rain2.jpg" alt="The Rain Begins"></div>
+      <div class="text-side">
+        <span class="badge" data-en="Chapter 2 of 4" data-tr="Bölüm 2 / 4">Chapter 2 of 4</span>
+        <h2 data-en="2. The Rain Begins" data-tr="2. Yağmur Başlıyor">2. The Rain Begins</h2>
+        <p class="story-text" data-en="A thin, cool, drizzling rain began. “It's raining!” shouted Taha with joy, opening his arms wide and spinning around. Mine stuck out her tongue trying to catch the raindrops. They got off the seesaw and started jumping in the rain. For them, the rain was not an obstacle—it was a brand new part of the game."
+           data-tr="İnce, serin ve çiseleyen bir yağmur başladı. Taha kollarını iki yana açıp etrafında dönerek “Yağmur yağıyor!” diye sevinçle bağırdı. Mine yağmur damlalarını yakalamaya çalıştı. Tahterevalliden inip yağmurun altında zıplamaya başladılar. Onlar için yağmur bir engel değil, oyunun yepyeni bir parçasıydı.">
+          A thin, cool, drizzling rain began. “It's raining!” shouted Taha with joy, opening his arms wide and spinning around. Mine stuck out her tongue trying to catch the raindrops. They got off the seesaw and started jumping in the rain. For them, the rain was not an obstacle—it was a brand new part of the game.
+        </p>
+        <div class="btn-row">
+          <button class="action-btn" onclick="speakCurrentPage()" data-en="🔊 Read Aloud" data-tr="🔊 Sesli Oku">🔊 Read Aloud</button>
+        </div>
+      </div>
+    </div>
 
-<p><a class="btn" href="index.html">← Back to Home</a></p>
-</div>
+    <!-- BÖLÜM 3 -->
+    <div class="page">
+      <div class="visual-side"><img src="rain3.jpg" alt="Dancing in Puddles"></div>
+      <div class="text-side">
+        <span class="badge" data-en="Chapter 3 of 4" data-tr="Bölüm 3 / 4">Chapter 3 of 4</span>
+        <h2 data-en="3. Dancing in Puddles" data-tr="3. Su Birikintilerinde Dans">3. Dancing in Puddles</h2>
+        <p class="story-text" data-en="Soon the rain stopped and the sun came out again. Puddles were shining everywhere! “Who can splash the highest?” asked Hakan. One by one, they jumped into the biggest puddle. The splashing water shimmered in rainbow colors, and laughter echoed across the park."
+           data-tr="Çok geçmeden yağmur durdu ve güneş yeniden açtı. Her yerde su birikintileri parlıyordu! Hakan “En yükseğe kim sıçratacak?” diye sordu. Sırayla en büyük su birikintisinin içine zıpladılar. Sıçrayan sular gökkuşağı renklerinde parıldıyor, kahkahaları parkta yankılanıyordu.">
+          Soon the rain stopped and the sun came out again. Puddles were shining everywhere! “Who can splash the highest?” asked Hakan. One by one, they jumped into the biggest puddle. The splashing water shimmered in rainbow colors, and laughter echoed across the park.
+        </p>
+        <div class="btn-row">
+          <button class="action-btn" onclick="speakCurrentPage()" data-en="🔊 Read Aloud" data-tr="🔊 Sesli Oku">🔊 Read Aloud</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BÖLÜM 4 -->
+    <div class="page">
+      <div class="visual-side"><img src="rain4.jpg" alt="A Magical Sunset"></div>
+      <div class="text-side">
+        <span class="badge" data-en="Chapter 4 of 4" data-tr="Bölüm 4 / 4">Chapter 4 of 4</span>
+        <h2 data-en="4. A Magical Sunset" data-tr="4. Sihirli Bir Gün Batımı">4. A Magical Sunset</h2>
+        <p class="story-text" data-en="Mothers and fathers watched them smiling, admiring how the children turned a simple rain into such great happiness. As the sun began to set, they returned with huge smiles on their faces. That day, the best game played in the park was the rain itself."
+           data-tr="Anneler ve babalar onları gülümseyerek izliyor, çocukların basit bir yağmuru nasıl böylesine büyük bir mutluluğa dönüştürdüğüne hayran kalıyorlardı. Güneş batarken yüzlerinde kocaman gülümsemelerle döndüler. O gün parkta oynanan en güzel oyun yağmurun ta kendisiydi.">
+          Mothers and fathers watched them smiling, admiring how the children turned a simple rain into such great happiness. As the sun began to set, they returned with huge smiles on their faces. That day, the best game played in the park was the rain itself.
+        </p>
+        <div class="btn-row">
+          <button class="action-btn" onclick="speakCurrentPage()" data-en="🔊 Read Aloud" data-tr="🔊 Sesli Oku">🔊 Read Aloud</button>
+          <button class="pill-btn" onclick="goToPage(0)" data-en="↺ Read Again" data-tr="↺ Baştan Oku">↺ Read Again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-bar">
+    <button class="nav-btn" id="prevBtn" onclick="changePage(-1)" disabled>← Previous</button>
+    <div class="page-counter" id="pageCounter">Cover</div>
+    <button class="nav-btn" id="nextBtn" onclick="changePage(1)">Next →</button>
+  </div>
+
+  <script>
+    let currentPage = 0;
+    let currentLang = 'en';
+    let speechRate = 1.0;
+    let autoRead = false;
+
+    const pages = document.querySelectorAll('.page');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const pageCounter = document.getElementById('pageCounter');
+    const langBtn = document.getElementById('langBtn');
+    const speedBtn = document.getElementById('speedBtn');
+    const autoBtn = document.getElementById('autoBtn');
+
+    function updateUI() {
+      pages.forEach((p, idx) => p.classList.toggle('active', idx === currentPage));
+      prevBtn.disabled = currentPage === 0;
+      nextBtn.disabled = currentPage === pages.length - 1;
+
+      if (currentLang === 'en') {
+        prevBtn.textContent = '← Previous';
+        nextBtn.textContent = 'Next →';
+        langBtn.textContent = "Türkçe'ye Geç 🇹🇷";
+        speedBtn.textContent = speechRate === 1.0 ? 'Speed: Normal (1.0x)' : 'Speed: Slow (0.8x)';
+        autoBtn.textContent = autoRead ? 'Auto Read: ON' : 'Auto Read: OFF';
+        pageCounter.textContent = currentPage === 0 ? 'Cover' : `Chapter ${currentPage} of 4`;
+      } else {
+        prevBtn.textContent = '← Önceki';
+        nextBtn.textContent = 'Sonraki →';
+        langBtn.textContent = 'Switch to English 🇬🇧';
+        speedBtn.textContent = speechRate === 1.0 ? 'Hız: Normal (1.0x)' : 'Hız: Yavaş (0.8x)';
+        autoBtn.textContent = autoRead ? 'Otomatik Oku: AÇIK' : 'Otomatik Oku: KAPALI';
+        pageCounter.textContent = currentPage === 0 ? 'Kapak' : `Bölüm ${currentPage} / 4`;
+      }
+      autoBtn.classList.toggle('active', autoRead);
+    }
+
+    function goToPage(index) {
+      window.speechSynthesis.cancel();
+      currentPage = index;
+      updateUI();
+      if (autoRead) speakCurrentPage();
+    }
+
+    function changePage(step) {
+      const target = currentPage + step;
+      if (target >= 0 && target < pages.length) {
+        goToPage(target);
+      }
+    }
+
+    function toggleLanguage() {
+      window.speechSynthesis.cancel();
+      currentLang = currentLang === 'en' ? 'tr' : 'en';
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.textContent = el.getAttribute(`data-${currentLang}`);
+      });
+      updateUI();
+    }
+
+    function toggleSpeed() {
+      speechRate = speechRate === 1.0 ? 0.8 : 1.0;
+      updateUI();
+    }
+
+    function toggleAutoRead() {
+      autoRead = !autoRead;
+      updateUI();
+      if (autoRead) speakCurrentPage();
+      else window.speechSynthesis.cancel();
+    }
+
+    function speakCurrentPage() {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const activePage = pages[currentPage];
+      const title = activePage.querySelector('h1, h2')?.textContent || '';
+      const body = activePage.querySelector('.story-text')?.textContent || '';
+      const utterance = new SpeechSynthesisUtterance(`${title}. ${body}`);
+      utterance.lang = currentLang === 'en' ? 'en-US' : 'tr-TR';
+      utterance.rate = speechRate;
+
+      utterance.onend = () => {
+        if (autoRead && currentPage < pages.length - 1) {
+          setTimeout(() => changePage(1), 900);
+        }
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') changePage(1);
+      if (e.key === 'ArrowLeft') changePage(-1);
+    });
+
+    updateUI();
+  </script>
 </body>
 </html>
