@@ -1,1 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Little Hedgehog Pip and the Lost Star | Taha &amp; Hakan's World</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-night: #0f172a;
+      --card-night: #182540;
+      --text-light: #f8fafc;
+      --text-gold: #fde047;
+      --btn-gold: #facc15;
+      --btn-dark: #1e293b;
+      --border-glow: rgba(253, 224, 71, 0.25);
+    }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at top, #1e3158 0%, #0f172a 100%);
+      font-family: 'Quicksand', sans-serif;
+      color: var(--text-light);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    /* Üst Kontrol Çubuğu */
+    .top-bar {
+      width: 100%;
+      max-width: 1040px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .home-link {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text-gold);
+      text-decoration: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: 1px solid var(--border-glow);
+      transition: 0.2s;
+    }
+
+    .home-link:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      background: #1e293b;
+      border: 1.5px solid var(--text-gold);
+      color: var(--text-gold);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.9rem;
+      padding: 7px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .pill-btn.active, .pill-btn:hover {
+      background: var(--text-gold);
+      color: #0f172a;
+    }
+
+    /* Kitap Sahnesi (İki Sütunlu Gece Mavisi Düzen) */
+    .book-stage {
+      width: 100%;
+      max-width: 1040px;
+      min-height: 540px;
+      background: var(--card-night);
+      border-radius: 24px;
+      border: 2px solid var(--border-glow);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page {
+      display: none;
+      width: 100%;
+      flex: 1;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .page.active {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Çerçevesiz Görsel Alanı */
+    .visual-side {
+      width: 100%;
+      height: 100%;
+      min-height: 500px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--card-night);
+      overflow: hidden;
+    }
+
+    .visual-side img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1) 82%, rgba(0,0,0,0) 100%);
+      mask-image: linear-gradient(to right, rgba(0,0,0,1) 82%, rgba(0,0,0,0) 100%);
+    }
+
+    /* Sağ Okuma Alanı */
+    .text-side {
+      padding: 36px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .page-badge {
+      align-self: flex-start;
+      background: rgba(253, 224, 71, 0.15);
+      color: var(--text-gold);
+      border: 1px solid var(--border-glow);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.88rem;
+    }
+
+    .text-side h1, .text-side h2 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--text-gold);
+      font-size: clamp(1.4rem, 2.3vw, 2rem);
+      line-height: 1.25;
+    }
+
+    .story-text {
+      font-size: clamp(1.05rem, 1.45vw, 1.25rem);
+      line-height: 1.7;
+      color: #e2e8f0;
+      font-weight: 500;
+    }
+
+    .speak-btn {
+      align-self: flex-start;
+      margin-top: 8px;
+      background: var(--btn-gold);
+      color: #0f172a;
+      border: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      padding: 10px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.15s;
+    }
+
+    .speak-btn:hover { transform: scale(1.04); }
+
+    /* Alt Sayfa Gezinme Çubuğu */
+    .nav-bar {
+      width: 100%;
+      max-width: 1040px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+    }
+
+    .nav-btn {
+      background: #1e293b;
+      color: #fff;
+      border: 1.5px solid var(--border-glow);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      padding: 10px 24px;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: var(--text-gold);
+      color: #0f172a;
+    }
+
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .page-counter {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--text-gold);
+      font-size: 1.05rem;
+    }
+
+    @media (max-width: 768px) {
+      .page.active { grid-template-columns: 1fr; }
+      .visual-side { min-height: 260px; max-height: 300px; }
+      .visual-side img {
+        -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 80%, rgba(0,0,0,0) 100%);
+        mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 80%, rgba(0,0,0,0) 100%);
+      }
+      .text-side { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <a href="index.html" class="home-link" data-en="← Taha & Hakan Home" data-tr="← Ana Sayfaya Dön">← Taha &amp; Hakan Home</a>
+    <div class="controls-group">
+      <button class="pill-btn" id="speedBtn" onclick="toggleSpeed()" data-en="Speed: Normal (1.0x)" data-tr="Hız: Normal (1.0x)">Speed: Normal (1.0x)</button>
+      <button class="pill-btn" id="autoBtn" onclick="toggleAutoRead()" data-en="Auto Read: OFF" data-tr="Otomatik Oku: KAPALI">Auto Read: OFF</button>
+      <button class="pill-btn" id="langBtn" onclick="toggleLanguage()">Türkçe'ye Geç 🇹🇷</button>
+    </div>
+  </div>
+
+  <div class="book-stage">
+    <!-- ÖN KAPAK -->
+    <div class="page active">
+      <div class="visual-side"><img src="images/cover.png" alt="Cover"></div>
+      <div class="text-side">
+        <span class="page-badge" data-en="Ages 4–6 • Illustrated Storybook" data-tr="4–6 Yaş • Resimli Hikaye Kitabı">Ages 4–6 • Illustrated Storybook</span>
+        <h1 data-en="Little Hedgehog Pip and the Lost Star" data-tr="Minik Kirpi Pıtırcık ve Kayıp Yıldız">Little Hedgehog Pip and the Lost Star</h1>
+        <p class="story-text" data-en="A heartwarming bedtime story about friendship, kindness, and working together." data-tr="Dostluk, yardımlaşma ve birlikte başarmanın sıcacık uyku öncesi masalı.">A heartwarming bedtime story about friendship, kindness, and working together.</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <button class="speak-btn" onclick="changePage(1)" data-en="Start Reading →" data-tr="Okumaya Başla →">Start Reading →</button>
+          <button class="pill-btn" onclick="speakCurrentPage()" data-en="🔊 Listen Intro" data-tr="🔊 Tanıtımı Dinle">🔊 Listen Intro</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SAYFA 1 -->
+    <div class="page">
+      <div class="visual-side"><img src="images/page1.png" alt="Page 1"></div>
+      <div class="text-side">
+        <span class="page-badge" data-en="Page 1 of 10" data-tr="Sayfa 1 / 10">Page 1 of 10</span>
+        <h2 data-en="Pip’s Wish" data-tr="Pıtırcık’ın Dileği">Pip’s Wish</h2>
+        <p class="story-text" data-en="Once upon a time, at the edge of a lush green forest, lived a little hedgehog named Pip. Every night, he looked up at the sky and counted the stars. One night, a bright star shot across the sky. Pip closed his eyes and wished: “I wish I had a friend.”"
+           data-tr="Bir zamanlar, yemyeşil bir ormanın kenarında minik bir kirpi yaşarmış. Adı Pıtırcık’mış. Her gece gökyüzüne bakar ve yıldızları sayarmış. Bir gece parlak bir yıldız kaymış ve Pıtırcık gözlerini kapatıp dilek tutmuş: “Keşke bir arkadaşım olsaydı.”">
+          Once upon a time, at the edge of a lush green forest, lived a little hedgehog named Pip. Every night, he looked up at the sky and counted the stars. One night, a bright star shot across the sky. Pip closed his eyes and wished: “I wish I had a friend.”
+        </p>
+        <button class="speak-btn" onclick="speakCurrentPage()" data-en="🔊 Read Aloud" data-tr="🔊 Sesli Oku">🔊 Read Aloud</button>
+      </div>
+    </div>
+
+    <!-- SAYFA 2 -->
+    <div class="page">
+      <div class="visual-side"><img src="images/page2.png" alt="Page 2"></div>
+      <div class="text-side">
+        <span class="page-badge" data-en="Page 2 of 10" data-tr="Sayfa 2 / 10">Page 2 of 10</span>
+        <h2 data-en="A Voice in the Forest" data-tr="Ormanda Bir Ses">A Voice in the Forest</h2>
+        <p class="story-text" data-en="In the morning, Pip ate his breakfast and went for a walk in the forest. Suddenly, he heard a voice: “Help! Help!” The sound came from behind the bushes. Pip ran toward it and saw a little frog stuck inside a hollow tree trunk!"
+           data-tr="Sabah olunca Pıtırcık kahvaltısını yapmış ve ormana doğru yürümüş. Yürürken bir ses duymuş: “İmdat! İmdat!” Ses çalıların arasından geliyormuş. Pıtırcık hemen koşmuş. Bir de ne görsün? Küçük bir kurbağa bir kovuğa sıkışmış!">
