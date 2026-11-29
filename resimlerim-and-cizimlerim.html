@@ -8,13 +8,18 @@
   body { margin:0; font-family: Arial, sans-serif; background:#4DB2FF; text-align:center; }
   .top-bar { background:white; padding:15px; }
   .back-btn { display:inline-block; background:#FF5A5A; color:white; text-decoration:none; padding:12px 25px; border-radius:25px; font-weight:bold; font-size:18px; margin:15px; }
-  .back-btn:hover { background:#e04444; }
   h1 { color:white; font-size:32px; margin:20px 0 5px; }
   p.subtitle { color:white; font-size:18px; margin-bottom:20px; }
   .gallery { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; padding:20px; max-width:1000px; margin:0 auto; }
-  .card { background:white; padding:15px; border-radius:20px; width:260px; box-shadow:0 4px 10px rgba(0,0,0,0.15); }
+  .card { background:white; padding:15px; border-radius:20px; width:260px; box-shadow:0 4px 10px rgba(0,0,0,0.15); cursor:pointer; }
+  .card:hover { transform:scale(1.03); }
   .card img { width:100%; height:230px; object-fit:cover; border-radius:15px; }
   .card p { font-size:16px; font-weight:bold; color:#333; margin:10px 0 0; }
+  /* Büyüyen resim penceresi */
+  #lightbox { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); justify-content:center; align-items:center; flex-direction:column; z-index:999; }
+  #lightbox img { max-width:90%; max-height:75%; border-radius:15px; border:5px solid white; }
+  #lightbox p { color:white; font-size:22px; font-weight:bold; margin-top:15px; }
+  #lightbox span { color:white; font-size:20px; margin-top:10px; background:#FF5A5A; padding:8px 20px; border-radius:20px; cursor:pointer; }
 </style>
 </head>
 <body>
@@ -24,22 +29,22 @@
 </div>
 
 <h1>🎨 My Pictures & Drawings / Resimlerim</h1>
-<p class="subtitle">Taha ve Hakan'ın en güzel anları!</p>
+<p class="subtitle">Resme tıklayarak büyütebilirsin! 🔍</p>
 
 <div class="gallery">
-  <div class="card">
+  <div class="card" onclick="buyut('resim1.jpeg','🦔 Hakan oyun hamuruyla kirpi yapıyor!')">
     <img src="resim1.jpeg">
     <p>🦔 Hakan oyun hamuruyla kirpi yapıyor!</p>
   </div>
-  <div class="card">
+  <div class="card" onclick="buyut('resim2.jpeg','😎 Hakan AVM\'de yoruldu, mola veriyor!')">
     <img src="resim2.jpeg">
     <p>😎 Hakan AVM'de yoruldu, mola veriyor!</p>
   </div>
-  <div class="card">
+  <div class="card" onclick="buyut('resim3.jpeg','⛲ Taha ve Hakan havuz başında!')">
     <img src="resim3.jpeg">
     <p>⛲ Taha ve Hakan havuz başında!</p>
   </div>
-  <div class="card">
+  <div class="card" onclick="buyut('resim4.jpeg','🛍️ Taha ve Hakan AVM\'de beraber!')">
     <img src="resim4.jpeg">
     <p>🛍️ Taha ve Hakan AVM'de beraber!</p>
   </div>
@@ -48,6 +53,24 @@
 <div style="padding-bottom:30px">
   <a class="back-btn" href="index.html">🏠 Back to Home</a>
 </div>
+
+<!-- Tıklayınca açılan büyük resim -->
+<div id="lightbox" onclick="kapat()">
+  <img id="buyukResim" src="">
+  <p id="buyukYazi"></p>
+  <span>✖ Kapat / Close</span>
+</div>
+
+<script>
+function buyut(resim, yazi){
+  document.getElementById('buyukResim').src = resim;
+  document.getElementById('buyukYazi').innerText = yazi;
+  document.getElementById('lightbox').style.display = 'flex';
+}
+function kapat(){
+  document.getElementById('lightbox').style.display = 'none';
+}
+</script>
 
 </body>
 </html>
