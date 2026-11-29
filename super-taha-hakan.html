@@ -1,795 +1,904 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Super Taha &amp; Hakan Adventure | Taha &amp; Hakan's World</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
-<style>
-  *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none}
-  body{
-    background:#4db2e8;
-    font-family:'Fredoka',sans-serif;
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    padding:14px;
-    overflow-x:hidden;
-  }
-  .top-bar{
-    width:100%;
-    max-width:960px;
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:12px;
-  }
-  .pill-btn{
-    background:#fff;
-    border:3px solid #ffb300;
-    color:#1a2a6c;
-    font-family:'Fredoka',sans-serif;
-    font-size:0.95rem;
-    font-weight:600;
-    padding:8px 16px;
-    border-radius:25px;
-    text-decoration:none;
-    cursor:pointer;
-    box-shadow:0 4px 10px rgba(0,0,0,0.12);
-    transition:transform 0.15s;
-  }
-  .pill-btn:hover{transform:scale(1.04)}
-  .pill-btn.active{background:#ff8a00;color:#fff;border-color:#fff}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Super Taha & Hakan Adventure | 3 Worlds</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+    body {
+      background: #4db2e8;
+      font-family: 'Quicksand', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .sun {
+      position: fixed; top: 18px; left: 18px; width: 90px; height: 90px;
+      background: #ffc93c; border-radius: 50%;
+      box-shadow: 0 0 0 14px rgba(255, 201, 60, 0.35); z-index: 0; pointer-events: none;
+    }
+    .grass-bg {
+      position: fixed; bottom: 0; left: 0; right: 0; height: 110px;
+      background: #3db83d; border-top: 8px solid #4ec94e; z-index: 0; pointer-events: none;
+    }
+    .wrap {
+      position: relative; z-index: 1; width: 100%; max-width: 920px;
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+    .top-nav {
+      width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 8px;
+    }
+    .nav-pill {
+      background: #fff; border: 2px solid #ffb300; color: #1a2a6c;
+      font-family: 'Fredoka', sans-serif; font-size: 0.92rem;
+      padding: 7px 15px; border-radius: 22px; text-decoration: none;
+      cursor: pointer; font-weight: 600; box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transition: transform 0.15s;
+    }
+    .nav-pill:hover { transform: translateY(-2px); }
 
-  .game-card{
-    width:100%;
-    max-width:960px;
-    background:#fff;
-    border:5px solid #ffb300;
-    border-radius:26px;
-    padding:16px;
-    box-shadow:0 14px 35px rgba(0,0,0,0.2);
-    text-align:center;
-  }
-  h1{color:#1a2a6c;font-size:clamp(1.3rem,2.6vw,2rem);margin-bottom:6px}
-  .subtitle{font-family:'Quicksand',sans-serif;color:#475569;font-size:0.95rem;margin-bottom:12px}
+    .header-card {
+      width: 100%; background: #fff; border: 4px solid #ffb300;
+      border-radius: 22px; padding: 16px 20px; text-align: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+    .header-card h1 {
+      font-family: 'Fredoka', sans-serif; color: #1a2a6c;
+      font-size: clamp(1.35rem, 2.6vw, 2rem); margin-bottom: 4px;
+    }
+    .header-card p { color: #555; font-size: 0.95rem; }
 
-  .selector-row{
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-    justify-content:center;
-    margin-bottom:12px;
-  }
+    .setup-bar {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px;
+    }
+    .choice-btn {
+      border: 2px solid #cbd5e1; background: #f8fafc; color: #334155;
+      font-family: 'Fredoka', sans-serif; font-size: 0.88rem;
+      padding: 6px 14px; border-radius: 18px; cursor: pointer; transition: 0.15s;
+    }
+    .choice-btn.active-taha { background: #e63b12; color: #fff; border-color: #b91c1c; }
+    .choice-btn.active-hakan { background: #0a6fc2; color: #fff; border-color: #0369a1; }
+    .choice-btn.active-mode { background: #f59e0b; color: #fff; border-color: #d97706; }
+    .choice-btn.active-world { background: #16a34a; color: #fff; border-color: #15803d; }
 
-  .hud-bar{
-    display:flex;
-    justify-content:space-around;
-    align-items:center;
-    background:#fff7e6;
-    border:3px solid #ff9a3d;
-    border-radius:16px;
-    padding:8px 14px;
-    margin-bottom:10px;
-    font-size:1.1rem;
-    color:#1a2a6c;
-  }
+    .hud-bar {
+      width: 100%; background: #fffdf7; border: 3px solid #ff8a00;
+      border-radius: 18px; padding: 10px 18px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; font-family: 'Fredoka', sans-serif; font-size: 1rem; color: #1a2a6c;
+    }
+    .hud-items { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .progress-wrap {
+      display: flex; align-items: center; gap: 8px; flex: 1; min-width: 180px; max-width: 280px;
+    }
+    .progress-track {
+      flex: 1; height: 14px; background: #e2e8f0; border-radius: 10px;
+      overflow: hidden; border: 2px solid #cbd5e1; position: relative;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; background: linear-gradient(90deg, #22c55e, #eab308);
+      transition: width 0.1s linear;
+    }
 
-  .canvas-wrap{
-    position:relative;
-    width:100%;
-    border-radius:18px;
-    overflow:hidden;
-    border:4px solid #1a2a6c;
-    background:#5c94fc;
-  }
-  canvas{
-    display:block;
-    width:100%;
-    height:auto;
-    aspect-ratio:16/9;
-    touch-action:manipulation;
-  }
+    .game-container {
+      position: relative; width: 100%; border-radius: 22px; overflow: hidden;
+      border: 5px solid #fff; box-shadow: 0 14px 35px rgba(0,0,0,0.22);
+      background: #5c94fc;
+    }
+    canvas { display: block; width: 100%; height: auto; touch-action: manipulation; cursor: pointer; }
 
-  .overlay{
-    position:absolute;
-    inset:0;
-    background:rgba(15,23,42,0.72);
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    padding:20px;
-    color:#fff;
-    text-align:center;
-  }
-  .overlay.hidden{display:none}
-  .overlay h2{font-size:clamp(1.5rem,3vw,2.3rem);color:#fde047;margin-bottom:10px}
-  .overlay p{font-family:'Quicksand',sans-serif;font-size:1.05rem;max-width:520px;margin-bottom:18px;line-height:1.5}
-  .play-btn{
-    background:#22c55e;
-    color:#fff;
-    border:3px solid #fff;
-    font-family:'Fredoka',sans-serif;
-    font-size:1.25rem;
-    padding:12px 32px;
-    border-radius:30px;
-    cursor:pointer;
-    box-shadow:0 6px 0 #15803d;
-  }
-  .play-btn:active{transform:translateY(3px);box-shadow:0 3px 0 #15803d}
+    .overlay {
+      position: absolute; inset: 0; background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(3px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 24px; color: #fff; gap: 14px;
+    }
+    .overlay.hidden { display: none; }
+    .overlay h2 {
+      font-family: 'Fredoka', sans-serif; font-size: clamp(1.5rem, 3vw, 2.3rem);
+      color: #fde047; text-shadow: 0 3px 8px rgba(0,0,0,0.4);
+    }
+    .overlay p { max-width: 480px; font-size: 1.02rem; line-height: 1.5; color: #f1f5f9; }
+    .medal-row { font-size: 2.2rem; letter-spacing: 6px; }
+    .play-btn {
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+      color: #fff; border: 3px solid #fff; font-family: 'Fredoka', sans-serif;
+      font-size: 1.2rem; padding: 12px 32px; border-radius: 30px;
+      cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.25); transition: transform 0.15s;
+    }
+    .play-btn:hover { transform: scale(1.06); }
 
-  .mobile-controls{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-top:12px;
-    gap:12px;
-  }
-  .jump-btn{
-    flex:1;
-    background:#e63b12;
-    color:#fff;
-    border:none;
-    border-radius:20px;
-    padding:16px;
-    font-family:'Fredoka',sans-serif;
-    font-size:1.25rem;
-    box-shadow:0 5px 0 #991b1b;
-    cursor:pointer;
-  }
-  .jump-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #991b1b}
-  .sound-btn{
-    background:#0a6fc2;
-    color:#fff;
-    border:none;
-    border-radius:20px;
-    padding:16px 20px;
-    font-family:'Fredoka',sans-serif;
-    font-size:1.1rem;
-    box-shadow:0 5px 0 #1e3a8a;
-    cursor:pointer;
-  }
-</style>
+    .jump-bar {
+      width: 100%; display: flex; justify-content: center; gap: 12px;
+    }
+    .big-jump-btn {
+      width: 100%; max-width: 340px; background: #e63b12; color: #fff;
+      border: 4px solid #fff; border-radius: 28px; padding: 14px;
+      font-family: 'Fredoka', sans-serif; font-size: 1.25rem;
+      box-shadow: 0 8px 20px rgba(230, 59, 18, 0.35); cursor: pointer;
+    }
+    .big-jump-btn:active { transform: scale(0.97); }
+  </style>
 </head>
 <body>
+  <div class="sun"></div>
+  <div class="grass-bg"></div>
 
-<div class="top-bar">
-  <a href="index.html" class="pill-btn" data-en="← Taha &amp; Hakan Home" data-tr="← Ana Sayfaya Dön">← Taha &amp; Hakan Home</a>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <a href="oyunlar.html" class="pill-btn" data-en="🎨 Coloring &amp; Games" data-tr="🎨 Boyama ve Oyunlar">🎨 Coloring &amp; Games</a>
-    <button class="pill-btn" id="langBtn" onclick="toggleLang()">Türkçe'ye Geç 🇹🇷</button>
-  </div>
-</div>
+  <div class="wrap">
+    <div class="top-nav">
+      <a href="index.html" class="nav-pill" data-en="← Taha & Hakan Home" data-tr="← Ana Sayfaya Dön">← Taha &amp; Hakan Home</a>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a href="oyunlar.html" class="nav-pill" data-en="🎨 Coloring & Games" data-tr="🎨 Boyama & Oyunlar">🎨 Coloring &amp; Games</a>
+        <button class="nav-pill" id="soundBtn" onclick="toggleSound()">🔊 Sound: ON</button>
+        <button class="nav-pill" id="langBtn" onclick="toggleLang()">Türkçe'ye Geç 🇹🇷</button>
+      </div>
+    </div>
 
-<div class="game-card">
-  <h1 data-en="🍄 Super Taha &amp; Hakan Adventure!" data-tr="🍄 Süper Taha ve Hakan Macerası!">🍄 Super Taha &amp; Hakan Adventure!</h1>
-  <p class="subtitle" data-en="Jump over green pipes, hit mystery blocks, and collect gold coins &amp; stars!" data-tr="Yeşil boruların üzerinden zıpla, soru bloklarına vur, altın ve yıldızları topla!">Jump over green pipes, hit mystery blocks, and collect gold coins &amp; stars!</p>
+    <div class="header-card">
+      <h1 data-en="🍄 Super Taha & Hakan Adventure!" data-tr="🍄 Süper Taha & Hakan Macerası!">🍄 Super Taha &amp; Hakan Adventure!</h1>
+      <p data-en="Complete all 3 Worlds, reach the castle flag, and win Star Medals!" data-tr="3 Dünyayı tamamla, kale bayrağına ulaş ve Yıldız Madalyalarını kazan!">Complete all 3 Worlds, reach the castle flag, and win Star Medals!</p>
 
-  <div class="selector-row">
-    <button class="pill-btn active" id="charTaha" onclick="selectChar('taha')">🧒 Taha (Red Cap / Kırmızı Şapka)</button>
-    <button class="pill-btn" id="charHakan" onclick="selectChar('hakan')">👶 Hakan (Blue Cap / Mavi Şapka)</button>
-    <button class="pill-btn active" id="modeEasy" onclick="selectMode('easy')" data-en="🌟 Little Kids Mode (Hakan 2+)" data-tr="🌟 Minikler Modu (Hakan 2+)">🌟 Little Kids Mode (Hakan 2+)</button>
-    <button class="pill-btn" id="modeHero" onclick="selectMode('hero')" data-en="🚀 Hero Mode (Taha 6+)" data-tr="🚀 Kahraman Modu (Taha 6+)">🚀 Hero Mode (Taha 6+)</button>
-  </div>
+      <div class="setup-bar">
+        <button class="choice-btn active-taha" id="btnTaha" onclick="selectHero('taha')" data-en="🧢 Taha (Red Cap)" data-tr="🧢 Taha (Kırmızı Şapka)">🧢 Taha (Red Cap)</button>
+        <button class="choice-btn" id="btnHakan" onclick="selectHero('hakan')" data-en="🧢 Hakan (Blue Cap)" data-tr="🧢 Hakan (Mavi Şapka)">🧢 Hakan (Blue Cap)</button>
+        <button class="choice-btn active-mode" id="btnLittle" onclick="selectMode('little')" data-en="🌟 Little Kids (Hakan 2+)" data-tr="🌟 Minikler Modu (Hakan 2+)">🌟 Little Kids (Hakan 2+)</button>
+        <button class="choice-btn" id="btnHero" onclick="selectMode('hero')" data-en="🚀 Hero Mode (Taha 6+)" data-tr="🚀 Kahraman Modu (Taha 6+)">🚀 Hero Mode (Taha 6+)</button>
+      </div>
 
-  <div class="hud-bar">
-    <div>🪙 <span data-en="Coins" data-tr="Altın">Coins</span>: <b id="coinCount">0</b></div>
-    <div>⭐ <span data-en="Score" data-tr="Puan">Score</span>: <b id="scoreCount">0</b></div>
-    <div>🏆 <span data-en="Best" data-tr="Rekor">Best</span>: <b id="bestCount">0</b></div>
-  </div>
+      <div class="setup-bar" style="margin-top:8px;">
+        <button class="choice-btn active-world" id="wBtn1" onclick="jumpToWorld(1)" data-en="🌿 World 1: Green Valley" data-tr="🌿 Dünya 1: Yeşil Vadi">🌿 World 1: Green Valley</button>
+        <button class="choice-btn" id="wBtn2" onclick="jumpToWorld(2)" data-en="🌙 World 2: Starry Night" data-tr="🌙 Dünya 2: Yıldızlı Gece">🌙 World 2: Starry Night</button>
+        <button class="choice-btn" id="wBtn3" onclick="jumpToWorld(3)" data-en="🏰 World 3: Royal Castle" data-tr="🏰 Dünya 3: Kraliyet Kalesi">🏰 World 3: Royal Castle</button>
+      </div>
+    </div>
 
-  <div class="canvas-wrap">
-    <canvas id="gameCanvas" width="960" height="540"></canvas>
-    <div class="overlay" id="overlay">
-      <h2 id="overlayTitle" data-en="Ready for Adventure?" data-tr="Maceraya Hazır mısın?">Ready for Adventure?</h2>
-      <p id="overlayDesc" data-en="Press SPACE, UP ARROW, or tap JUMP! Double-jump in the air to reach high stars!" data-tr="BOŞLUK, YUKARI OK tuşuna bas veya ZIPLAMA butonuna dokun! Havadayken ikinci kez zıplayıp yüksek yıldızlara ulaşabilirsin!">Press SPACE, UP ARROW, or tap JUMP! Double-jump in the air to reach high stars!</p>
-      <button class="play-btn" id="startBtn" onclick="startGame()" data-en="▶ Start Game" data-tr="▶ Oyunu Başlat">▶ Start Game</button>
+    <div class="hud-bar">
+      <div class="hud-items">
+        <span id="worldHud">🌿 World 1</span>
+        <span>🪙 <span id="coinsEl">0</span></span>
+        <span>⭐ <span id="scoreEl">0</span></span>
+        <span>🏆 <span id="bestEl">0</span></span>
+      </div>
+      <div class="progress-wrap">
+        <span style="font-size:0.9rem;">🚩</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span style="font-size:0.9rem;">🏰</span>
+      </div>
+    </div>
+
+    <div class="game-container">
+      <canvas id="gameCanvas" width="900" height="420"></canvas>
+
+      <div class="overlay" id="overlayScreen">
+        <div class="medal-row" id="medalRow">🌿 🌙 🏰</div>
+        <h2 id="overlayTitle" data-en="Ready for World 1?" data-tr="1. Dünyaya Hazır mısın?">Ready for World 1?</h2>
+        <p id="overlayDesc" data-en="Press SPACE, UP ARROW, or tap JUMP! Double-jump in mid-air to collect high coins and reach the castle flag!"
+           data-tr="BOŞLUK, YUKARI OK tuşuna bas veya ZIPLA'ya dokun! Havada çift zıplayarak yüksekteki altınları topla ve kale bayrağına ulaş!">
+          Press SPACE, UP ARROW, or tap JUMP! Double-jump in mid-air to collect high coins and reach the castle flag!
+        </p>
+        <button class="play-btn" id="overlayBtn" onclick="handleOverlayAction()" data-en="▶ Start World 1" data-tr="▶ 1. Dünyaya Başla">▶ Start World 1</button>
+      </div>
+    </div>
+
+    <div class="jump-bar">
+      <button class="big-jump-btn" id="jumpBtn" onpointerdown="triggerJump()" data-en="⬆️ JUMP! (Double Jump)" data-tr="⬆️ ZIPLA! (Çift Zıplama)">⬆️ JUMP! (Double Jump)</button>
     </div>
   </div>
 
-  <div class="mobile-controls">
-    <button class="jump-btn" id="jumpBtn" onpointerdown="handleJump()" data-en="⬆️ JUMP! (Double Jump)" data-tr="⬆️ ZIPLA! (Çift Zıplama)">⬆️ JUMP! (Double Jump)</button>
-    <button class="sound-btn" id="soundBtn" onclick="toggleSound()">🔊 Sound: ON</button>
-  </div>
-</div>
+  <script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
 
-<script>
-const canvas = document.getElementById('gameCanvas');
-const ctx = canvas.getContext('2d');
+    let lang = 'en';
+    let soundOn = true;
+    let hero = 'taha'; // 'taha' | 'hakan'
+    let mode = 'little'; // 'little' | 'hero'
+    let currentWorld = 1; // 1, 2, 3
+    let gameState = 'start'; // 'start' | 'playing' | 'flag_anim' | 'level_clear' | 'all_clear' | 'gameover'
+    let overlayAction = 'start_world';
 
-let lang = 'en';
-let selectedChar = 'taha';
-let gameMode = 'easy';
-let soundOn = true;
-let gameRunning = false;
-let animId = null;
+    let coins = 0;
+    let score = 0;
+    let bestScore = parseInt(localStorage.getItem('th_mario_best') || '0', 10);
+    document.getElementById('bestEl').textContent = bestScore;
 
-let coins = 0;
-let score = 0;
-let best = Number(localStorage.getItem('th_mario_best') || 0);
-document.getElementById('bestCount').textContent = best;
-
-const GROUND_Y = 445;
-let frameCount = 0;
-let gameSpeed = 4.2;
-let bgScroll = 0;
-
-// Web Audio API Sound Effects (Retro Mario Style!)
-let audioCtx = null;
-function playTone(freq, type, duration, slideTo=null) {
-  if (!soundOn) return;
-  try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-    if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, audioCtx.currentTime + duration);
-    gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + duration);
-  } catch(e) {}
-}
-
-function sfxJump() { playTone(260, 'square', 0.18, 620); }
-function sfxCoin() { playTone(987, 'sine', 0.08); setTimeout(()=>playTone(1318, 'sine', 0.22), 70); }
-function sfxPower() { playTone(440, 'triangle', 0.1); setTimeout(()=>playTone(660, 'triangle', 0.1), 80); setTimeout(()=>playTone(880, 'triangle', 0.25), 160); }
-function sfxBonk() { playTone(220, 'sawtooth', 0.28, 80); }
-
-const player = {
-  x: 130,
-  y: GROUND_Y - 64,
-  w: 48,
-  h: 64,
-  vy: 0,
-  jumps: 0,
-  maxJumps: 2,
-  invincible: 0
-};
-
-let obstacles = [];
-let items = [];
-let clouds = [
-  {x: 120, y: 80, s: 1.0},
-  {x: 450, y: 120, s: 0.85},
-  {x: 780, y: 70, s: 1.15}
-];
-let hills = [
-  {x: 80, w: 180, h: 110},
-  {x: 460, w: 240, h: 145},
-  {x: 840, w: 190, h: 95}
-];
-let particles = [];
-
-function selectChar(c) {
-  selectedChar = c;
-  document.getElementById('charTaha').classList.toggle('active', c === 'taha');
-  document.getElementById('charHakan').classList.toggle('active', c === 'hakan');
-  if (!gameRunning) drawScene();
-}
-
-function selectMode(m) {
-  gameMode = m;
-  document.getElementById('modeEasy').classList.toggle('active', m === 'easy');
-  document.getElementById('modeHero').classList.toggle('active', m === 'hero');
-}
-
-function toggleSound() {
-  soundOn = !soundOn;
-  updateLangUI();
-}
-
-function toggleLang() {
-  lang = lang === 'en' ? 'tr' : 'en';
-  updateLangUI();
-}
-
-function updateLangUI() {
-  document.querySelectorAll('[data-en]').forEach(el => {
-    el.innerHTML = el.getAttribute(`data-${lang}`);
-  });
-  document.getElementById('langBtn').textContent = lang === 'en' ? "Türkçe'ye Geç 🇹🇷" : "Switch to English 🇬🇧";
-  document.getElementById('soundBtn').textContent = lang === 'en'
-    ? (soundOn ? '🔊 Sound: ON' : '🔇 Sound: OFF')
-    : (soundOn ? '🔊 Ses: AÇIK' : '🔇 Ses: KAPALI');
-}
-
-function startGame() {
-  coins = 0;
-  score = 0;
-  frameCount = 0;
-  gameSpeed = gameMode === 'easy' ? 4.0 : 5.4;
-  player.y = GROUND_Y - player.h;
-  player.vy = 0;
-  player.jumps = 0;
-  player.invincible = 0;
-  obstacles = [];
-  items = [];
-  particles = [];
-  updateHUD();
-  document.getElementById('overlay').classList.add('hidden');
-  gameRunning = true;
-  if (animId) cancelAnimationFrame(animId);
-  loop();
-}
-
-function handleJump() {
-  if (!gameRunning) return;
-  if (player.jumps < player.maxJumps) {
-    player.vy = player.jumps === 0 ? -15.5 : -13.5;
-    player.jumps++;
-    sfxJump();
-    spawnSparkles(player.x + 24, player.y + player.h, '#ffffff', 6);
-  }
-}
-
-document.addEventListener('keydown', (e) => {
-  if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
-    e.preventDefault();
-    if (!gameRunning && !document.getElementById('overlay').classList.contains('hidden')) {
-      startGame();
-    } else {
-      handleJump();
-    }
-  }
-});
-
-function spawnSparkles(x, y, color, count=8) {
-  for (let i = 0; i < count; i++) {
-    particles.push({
-      x, y,
-      vx: (Math.random() - 0.5) * 6,
-      vy: (Math.random() - 0.8) * 6,
-      life: 24,
-      color
-    });
-  }
-}
-
-function spawnWave() {
-  const r = Math.random();
-  // Pipe obstacle
-  if (r < 0.55) {
-    const h = gameMode === 'easy' ? 54 : (58 + Math.floor(Math.random() * 28));
-    obstacles.push({
-      type: 'pipe',
-      x: canvas.width + 40,
-      y: GROUND_Y - h,
-      w: 58,
-      h: h
-    });
-    // Arc of coins above the pipe
-    for (let i = 0; i < 3; i++) {
-      items.push({
-        type: 'coin',
-        x: canvas.width + 25 + i * 36,
-        y: GROUND_Y - h - 65 - (i === 1 ? 24 : 0),
-        r: 15,
-        collected: false
-      });
-    }
-  } else if (r < 0.82) {
-    // Floating Question Block + Mushroom/Star reward
-    const bx = canvas.width + 50;
-    const by = GROUND_Y - 155;
-    items.push({
-      type: 'qblock',
-      x: bx,
-      y: by,
-      w: 46,
-      h: 46,
-      hit: false
-    });
-    items.push({
-      type: Math.random() < 0.5 ? 'mushroom' : 'star',
-      x: bx + 8,
-      y: by - 44,
-      r: 18,
-      collected: false
-    });
-  } else {
-    // Little Cute Goomba-style Chestnut Buddy (Can jump over OR stomp on top!)
-    obstacles.push({
-      type: 'buddy',
-      x: canvas.width + 40,
-      y: GROUND_Y - 40,
-      w: 42,
-      h: 40,
-      squashed: false
-    });
-  }
-}
-
-function updateHUD() {
-  document.getElementById('coinCount').textContent = coins;
-  document.getElementById('scoreCount').textContent = score;
-  if (score > best) {
-    best = score;
-    localStorage.setItem('th_mario_best', best);
-    document.getElementById('bestCount').textContent = best;
-  }
-}
-
-function update() {
-  frameCount++;
-  bgScroll += gameSpeed;
-
-  if (gameMode === 'hero' && frameCount % 480 === 0 && gameSpeed < 8.5) {
-    gameSpeed += 0.3;
-  }
-
-  // Player physics
-  player.vy += 0.72;
-  player.y += player.vy;
-  if (player.y >= GROUND_Y - player.h) {
-    player.y = GROUND_Y - player.h;
-    player.vy = 0;
-    player.jumps = 0;
-  }
-  if (player.invincible > 0) player.invincible--;
-
-  // Spawn obstacles/items
-  const spawnInterval = gameMode === 'easy' ? 125 : 95;
-  if (frameCount % spawnInterval === 0) {
-    spawnWave();
-  }
-
-  // Update Clouds & Hills
-  clouds.forEach(c => {
-    c.x -= gameSpeed * 0.25;
-    if (c.x < -140) c.x = canvas.width + 100;
-  });
-  hills.forEach(h => {
-    h.x -= gameSpeed * 0.45;
-    if (h.x + h.w < -40) h.x = canvas.width + 60;
-  });
-
-  // Update Items (Coins, Stars, Mushrooms, Q-Blocks)
-  items.forEach(it => {
-    it.x -= gameSpeed;
-    if (it.type === 'qblock') {
-      // Hit from below or touch
-      if (!it.hit &&
-          player.x + player.w > it.x && player.x < it.x + it.w &&
-          player.y < it.y + it.h && player.y + player.h > it.y) {
-        it.hit = true;
-        coins += 3;
-        score += 50;
-        sfxPower();
-        spawnSparkles(it.x + 23, it.y, '#fde047', 12);
-        updateHUD();
+    const WORLDS = {
+      1: {
+        en: '🌿 World 1: Green Valley',
+        tr: '🌿 Dünya 1: Yeşil Vadi',
+        skyTop: '#4ea8de', skyBottom: '#90e0ef',
+        groundTop: '#38b000', groundBody: '#9c6644',
+        pipeColor: '#2dc653', pipeDark: '#1a7431',
+        length: 3600, baseSpeed: 4.3, stars: false
+      },
+      2: {
+        en: '🌙 World 2: Starry Night',
+        tr: '🌙 Dünya 2: Yıldızlı Gece',
+        skyTop: '#0f172a', skyBottom: '#1e3a8a',
+        groundTop: '#2563eb', groundBody: '#334155',
+        pipeColor: '#38bdf8', pipeDark: '#0284c7',
+        length: 4200, baseSpeed: 4.8, stars: true
+      },
+      3: {
+        en: '🏰 World 3: Royal Castle',
+        tr: '🏰 Dünya 3: Kraliyet Kalesi',
+        skyTop: '#450a0a', skyBottom: '#b91c1c',
+        groundTop: '#f59e0b', groundBody: '#57534e',
+        pipeColor: '#eab308', pipeDark: '#a16207',
+        length: 4800, baseSpeed: 5.3, stars: false
       }
-    } else if (!it.collected) {
-      const cx = it.x;
-      const cy = it.y;
-      if (player.x + player.w > cx - it.r && player.x < cx + it.r &&
-          player.y + player.h > cy - it.r && player.y < cy + it.r) {
-        it.collected = true;
-        if (it.type === 'coin') {
-          coins += 1;
-          score += 10;
-          sfxCoin();
-          spawnSparkles(cx, cy, '#facc15', 8);
+    };
+
+    const GROUND_Y = 350;
+    const player = {
+      x: 110, y: GROUND_Y - 54, w: 42, h: 54,
+      vy: 0, jumps: 0, maxJumps: 2,
+      invuln: 0, starPower: 0, runFrame: 0
+    };
+
+    let worldDist = 0;
+    let obstacles = [];
+    let collectibles = [];
+    let blocks = [];
+    let enemies = [];
+    let clouds = [];
+    let bgStars = [];
+    let particles = [];
+    let flagY = 140;
+    let castleEntered = false;
+
+    // Web Audio Retro SFX
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function playTone(freq, type, duration, slideTo = null) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, audioCtx.currentTime + duration);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function sfxJump() { playTone(320, 'square', 0.16, 640); }
+    function sfxCoin() { playTone(987, 'sine', 0.08); setTimeout(() => playTone(1318, 'sine', 0.16), 70); }
+    function sfxPower() { playTone(440, 'triangle', 0.1, 880); setTimeout(() => playTone(660, 'triangle', 0.18, 1100), 90); }
+    function sfxStomp() { playTone(240, 'square', 0.12, 90); }
+    function sfxWin() {
+      [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 'triangle', 0.22), i * 120));
+    }
+
+    function initWorldObjects() {
+      const cfg = WORLDS[currentWorld];
+      worldDist = 0;
+      flagY = 145;
+      castleEntered = false;
+      player.x = 110;
+      player.y = GROUND_Y - player.h;
+      player.vy = 0;
+      player.jumps = 0;
+      player.invuln = 0;
+      player.starPower = 0;
+
+      obstacles = [];
+      collectibles = [];
+      blocks = [];
+      enemies = [];
+      particles = [];
+
+      clouds = Array.from({ length: 6 }, (_, i) => ({
+        x: i * 180 + 40, y: 40 + (i % 3) * 32, size: 0.8 + (i % 2) * 0.3
+      }));
+      bgStars = Array.from({ length: 35 }, () => ({
+        x: Math.random() * canvas.width, y: Math.random() * 240, r: Math.random() * 2 + 1
+      }));
+
+      // Generate structured level layout up to castle at cfg.length
+      let pos = 480;
+      while (pos < cfg.length - 420) {
+        const pattern = Math.floor(Math.random() * 4);
+        if (pattern === 0) {
+          // Green/colored pipe + arc of coins above
+          const pipeH = 48 + (currentWorld === 3 ? 16 : 0);
+          obstacles.push({ x: pos, y: GROUND_Y - pipeH, w: 54, h: pipeH });
+          for (let c = -1; c <= 1; c++) {
+            collectibles.push({ x: pos + 27 + c * 34, y: GROUND_Y - pipeH - 58 - (c === 0 ? 18 : 0), type: 'coin', taken: false });
+          }
+          pos += 330;
+        } else if (pattern === 1) {
+          // Mystery ? block + brick blocks
+          blocks.push({ x: pos, y: GROUND_Y - 125, w: 40, h: 40, type: 'brick', hit: false });
+          blocks.push({ x: pos + 42, y: GROUND_Y - 125, w: 40, h: 40, type: 'mystery', hit: false, reward: Math.random() > 0.45 ? 'star' : 'mushroom' });
+          blocks.push({ x: pos + 84, y: GROUND_Y - 125, w: 40, h: 40, type: 'brick', hit: false });
+          collectibles.push({ x: pos + 62, y: GROUND_Y - 175, type: 'coin', taken: false });
+          pos += 340;
+        } else if (pattern === 2) {
+          // Cute chestnut enemy + coins
+          enemies.push({ x: pos, y: GROUND_Y - 36, w: 38, h: 36, vx: -1.3, squashed: false, squashTimer: 0 });
+          collectibles.push({ x: pos + 10, y: GROUND_Y - 95, type: 'coin', taken: false });
+          collectibles.push({ x: pos + 50, y: GROUND_Y - 95, type: 'coin', taken: false });
+          pos += 320;
         } else {
-          coins += 5;
-          score += 100;
-          player.invincible = 180;
-          sfxPower();
-          spawnSparkles(cx, cy, '#38bdf8', 14);
+          // Double step pipes or floating star
+          obstacles.push({ x: pos, y: GROUND_Y - 42, w: 48, h: 42 });
+          obstacles.push({ x: pos + 165, y: GROUND_Y - 66, w: 52, h: 66 });
+          collectibles.push({ x: pos + 190, y: GROUND_Y - 135, type: 'star', taken: false });
+          pos += 390;
         }
-        updateHUD();
+      }
+      updateHud();
+    }
+
+    function selectHero(h) {
+      hero = h;
+      document.getElementById('btnTaha').className = 'choice-btn' + (h === 'taha' ? ' active-taha' : '');
+      document.getElementById('btnHakan').className = 'choice-btn' + (h === 'hakan' ? ' active-hakan' : '');
+    }
+
+    function selectMode(m) {
+      mode = m;
+      document.getElementById('btnLittle').className = 'choice-btn' + (m === 'little' ? ' active-mode' : '');
+      document.getElementById('btnHero').className = 'choice-btn' + (m === 'hero' ? ' active-mode' : '');
+    }
+
+    function jumpToWorld(w) {
+      currentWorld = w;
+      [1, 2, 3].forEach(i => {
+        document.getElementById('wBtn' + i).className = 'choice-btn' + (i === w ? ' active-world' : '');
+      });
+      initWorldObjects();
+      showStartOverlay();
+    }
+
+    function showStartOverlay() {
+      gameState = 'start';
+      overlayAction = 'start_world';
+      const ov = document.getElementById('overlayScreen');
+      ov.classList.remove('hidden');
+      const wName = WORLDS[currentWorld][lang];
+      document.getElementById('medalRow').textContent = currentWorld === 1 ? '🌿 ⬜ ⬜' : (currentWorld === 2 ? '🏅 🌙 ⬜' : '🏅 🏅 🏰');
+      document.getElementById('overlayTitle').textContent = wName;
+      document.getElementById('overlayDesc').textContent = lang === 'en'
+        ? 'Jump over pipes, hit ? blocks, collect gold coins, and reach the castle flag at the end!'
+        : 'Boruların üzerinden zıpla, ? bloklarına vur, altınları topla ve bölüm sonundaki kale bayrağına ulaş!';
+      document.getElementById('overlayBtn').textContent = lang === 'en' ? `▶ Start World ${currentWorld}` : `▶ ${currentWorld}. Dünyaya Başla`;
+    }
+
+    function handleOverlayAction() {
+      if (overlayAction === 'start_world' || overlayAction === 'retry') {
+        if (overlayAction === 'retry') {
+          coins = 0; score = 0;
+        }
+        initWorldObjects();
+        document.getElementById('overlayScreen').classList.add('hidden');
+        gameState = 'playing';
+      } else if (overlayAction === 'next_world') {
+        currentWorld++;
+        [1, 2, 3].forEach(i => {
+          document.getElementById('wBtn' + i).className = 'choice-btn' + (i === currentWorld ? ' active-world' : '');
+        });
+        initWorldObjects();
+        document.getElementById('overlayScreen').classList.add('hidden');
+        gameState = 'playing';
+      } else if (overlayAction === 'restart_all') {
+        currentWorld = 1;
+        coins = 0; score = 0;
+        [1, 2, 3].forEach(i => {
+          document.getElementById('wBtn' + i).className = 'choice-btn' + (i === 1 ? ' active-world' : '');
+        });
+        initWorldObjects();
+        document.getElementById('overlayScreen').classList.add('hidden');
+        gameState = 'playing';
       }
     }
-  });
-  items = items.filter(it => (it.x > -80) && !it.collected);
 
-  // Update Obstacles
-  for (let i = obstacles.length - 1; i >= 0; i--) {
-    const ob = obstacles[i];
-    ob.x -= gameSpeed;
-
-    if (ob.squashed) {
-      if (ob.x < -80) obstacles.splice(i, 1);
-      continue;
+    function triggerJump() {
+      if (gameState !== 'playing') return;
+      if (player.jumps < player.maxJumps) {
+        player.vy = player.jumps === 0 ? -13.2 : -11.5;
+        player.jumps++;
+        sfxJump();
+        spawnParticles(player.x + 20, player.y + player.h, '#fff', 6);
+      }
     }
 
-    // Forgiving hitbox
-    const pad = 8;
-    const hit = (player.x + player.w - pad > ob.x + pad) &&
-                (player.x + pad < ob.x + ob.w - pad) &&
-                (player.y + player.h - pad > ob.y + pad) &&
-                (player.y + pad < ob.y + ob.h);
+    function spawnParticles(x, y, color, count) {
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x, y,
+          vx: (Math.random() - 0.5) * 5,
+          vy: (Math.random() - 1) * 5,
+          life: 24, color
+        });
+      }
+    }
 
-    if (hit) {
-      // Stomp buddy from above!
-      if (ob.type === 'buddy' && player.vy > 0 && (player.y + player.h - player.vy) <= ob.y + 18) {
-        ob.squashed = true;
-        player.vy = -11;
-        score += 40;
-        sfxCoin();
-        spawnSparkles(ob.x + 20, ob.y + 20, '#fbbf24', 10);
-        updateHUD();
-      } else if (player.invincible > 0) {
-        // Star shield smashes right through!
-        obstacles.splice(i, 1);
-        score += 30;
-        sfxCoin();
-        spawnSparkles(ob.x + 20, ob.y + 20, '#fde047', 12);
-        updateHUD();
-      } else if (gameMode === 'easy') {
-        // Little Kids Mode (Hakan 2+): Never Game Over! Gentle bounce + cheer!
-        player.vy = -13;
-        player.invincible = 60;
-        sfxJump();
-        spawnSparkles(player.x + 24, player.y + 32, '#fde047', 10);
-      } else {
-        // Hero Mode (Taha 6+): End run & show score
-        sfxBonk();
-        gameOver();
+    function rectsOverlap(a, b) {
+      return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+    }
+
+    function updateHud() {
+      document.getElementById('worldHud').textContent = WORLDS[currentWorld][lang].split(':')[0];
+      document.getElementById('coinsEl').textContent = coins;
+      document.getElementById('scoreEl').textContent = Math.floor(score);
+      if (score > bestScore) {
+        bestScore = Math.floor(score);
+        localStorage.setItem('th_mario_best', bestScore);
+        document.getElementById('bestEl').textContent = bestScore;
+      }
+      const pct = Math.min(100, Math.max(0, (worldDist / WORLDS[currentWorld].length) * 100));
+      document.getElementById('progressFill').style.width = pct + '%';
+    }
+
+    function update() {
+      const cfg = WORLDS[currentWorld];
+
+      if (gameState === 'flag_anim') {
+        // Slide flag down and walk hero into castle
+        if (flagY < GROUND_Y - 46) {
+          flagY += 4.5;
+        } else {
+          player.x += 3.2;
+          player.runFrame += 0.25;
+          if (player.x > canvas.width - 135) {
+            gameState = currentWorld < 3 ? 'level_clear' : 'all_clear';
+            const ov = document.getElementById('overlayScreen');
+            ov.classList.remove('hidden');
+            if (currentWorld < 3) {
+              overlayAction = 'next_world';
+              document.getElementById('medalRow').textContent = currentWorld === 1 ? '🏅 ⬜ ⬜' : '🏅 🏅 ⬜';
+              document.getElementById('overlayTitle').textContent = lang === 'en'
+                ? `🎉 World ${currentWorld} Complete!`
+                : `🎉 ${currentWorld}. Dünya Tamamlandı!`;
+              document.getElementById('overlayDesc').textContent = lang === 'en'
+                ? `Awesome job ${hero === 'taha' ? 'Taha' : 'Hakan'}! You earned a Star Medal! Ready for World ${currentWorld + 1}?`
+                : `Harika iş ${hero === 'taha' ? 'Taha' : 'Hakan'}! Bir Yıldız Madalyası kazandın! ${currentWorld + 1}. Dünyaya hazır mısın?`;
+              document.getElementById('overlayBtn').textContent = lang === 'en'
+                ? `▶ Go to World ${currentWorld + 1}`
+                : `▶ ${currentWorld + 1}. Dünyaya Geç`;
+            } else {
+              overlayAction = 'restart_all';
+              document.getElementById('medalRow').textContent = '🏅 🏅 🏅';
+              document.getElementById('overlayTitle').textContent = lang === 'en'
+                ? '🏆 Champion of All 3 Worlds!'
+                : '🏆 3 Dünyanın Şampiyonu!';
+              document.getElementById('overlayDesc').textContent = lang === 'en'
+                ? `Congratulations! You beat all 3 Worlds with ${Math.floor(score)} points and ${coins} gold coins!`
+                : `Tebrikler! 3 Dünyayı da ${Math.floor(score)} puan ve ${coins} altınla tamamladın!`;
+              document.getElementById('overlayBtn').textContent = lang === 'en'
+                ? '↺ Play Again from World 1'
+                : '↺ 1. Dünyadan Tekrar Oyna';
+            }
+          }
+        }
         return;
       }
+
+      if (gameState !== 'playing') return;
+
+      const speed = cfg.baseSpeed + (mode === 'hero' ? 0.9 : 0);
+      worldDist += speed;
+      score += 0.25;
+      player.runFrame += 0.22;
+      if (player.invuln > 0) player.invuln--;
+      if (player.starPower > 0) player.starPower--;
+
+      // Clouds
+      clouds.forEach(c => {
+        c.x -= speed * 0.25;
+        if (c.x < -120) c.x = canvas.width + 80;
+      });
+
+      // Gravity & Vertical movement
+      player.vy += 0.65;
+      player.y += player.vy;
+
+      // Ground collision
+      if (player.y >= GROUND_Y - player.h) {
+        player.y = GROUND_Y - player.h;
+        player.vy = 0;
+        player.jumps = 0;
+      }
+
+      // Blocks collision (hit from below or stand on top)
+      blocks.forEach(b => {
+        b.x -= speed;
+        if (rectsOverlap(player, b)) {
+          if (player.vy < 0 && player.y > b.y + b.h * 0.45) {
+            player.y = b.y + b.h;
+            player.vy = 2;
+            if (!b.hit) {
+              b.hit = true;
+              sfxPower();
+              score += 50;
+              spawnParticles(b.x + 20, b.y, '#fde047', 10);
+              if (b.type === 'mystery') {
+                collectibles.push({ x: b.x + 8, y: b.y - 34, type: b.reward, taken: false });
+              } else {
+                coins++;
+              }
+            }
+          } else if (player.vy >= 0 && player.y + player.h - player.vy <= b.y + 10) {
+            player.y = b.y - player.h;
+            player.vy = 0;
+            player.jumps = 0;
+          }
+        }
+      });
+
+      // Pipes collision
+      obstacles.forEach(o => {
+        o.x -= speed;
+        if (rectsOverlap(player, o)) {
+          // Landing on top of pipe
+          if (player.vy >= 0 && player.y + player.h - player.vy <= o.y + 14) {
+            player.y = o.y - player.h;
+            player.vy = 0;
+            player.jumps = 0;
+          } else {
+            // Side hit
+            if (mode === 'little' || player.starPower > 0 || player.invuln > 0) {
+              // Bounce safely over!
+              player.vy = -12.5;
+              player.jumps = 1;
+              player.invuln = 35;
+              sfxJump();
+              spawnParticles(player.x + 20, player.y + 25, '#fde047', 8);
+            } else {
+              triggerGameOver();
+            }
+          }
+        }
+      });
+
+      // Enemies
+      enemies.forEach(e => {
+        e.x -= speed + 1.1;
+        if (e.squashed) return;
+        if (rectsOverlap(player, e)) {
+          if (player.vy > 0 && player.y + player.h - player.vy <= e.y + 16) {
+            e.squashed = true;
+            player.vy = -10.5;
+            score += 100;
+            sfxStomp();
+            spawnParticles(e.x + 18, e.y + 18, '#fbbf24', 10);
+          } else if (mode === 'little' || player.starPower > 0 || player.invuln > 0) {
+            e.squashed = true;
+            score += 100;
+            sfxStomp();
+            spawnParticles(e.x + 18, e.y + 18, '#fde047', 10);
+          } else {
+            triggerGameOver();
+          }
+        }
+      });
+
+      // Collectibles
+      collectibles.forEach(c => {
+        c.x -= speed;
+        if (c.taken) return;
+        const box = { x: c.x - 14, y: c.y - 14, w: 28, h: 28 };
+        if (rectsOverlap(player, box)) {
+          c.taken = true;
+          if (c.type === 'coin') {
+            coins++;
+            score += 25;
+            sfxCoin();
+            spawnParticles(c.x, c.y, '#facc15', 7);
+          } else if (c.type === 'star') {
+            player.starPower = 260;
+            score += 150;
+            sfxPower();
+            spawnParticles(c.x, c.y, '#fde047', 14);
+          } else if (c.type === 'mushroom') {
+            player.invuln = 180;
+            score += 120;
+            sfxPower();
+            spawnParticles(c.x, c.y, '#ef4444', 12);
+          }
+        }
+      });
+
+      // Particles
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.25;
+        p.life--;
+      });
+      particles = particles.filter(p => p.life > 0);
+
+      // Check Castle Flag arrival!
+      const castleScreenX = cfg.length - worldDist + 160;
+      if (castleScreenX <= player.x + 25) {
+        gameState = 'flag_anim';
+        player.y = GROUND_Y - player.h;
+        player.vy = 0;
+        score += 300;
+        sfxWin();
+        spawnParticles(player.x + 20, 180, '#fde047', 25);
+      }
+
+      updateHud();
     }
 
-    if (ob.x + ob.w < -60) {
-      obstacles.splice(i, 1);
-      score += 5;
-      updateHUD();
+    function triggerGameOver() {
+      gameState = 'gameover';
+      overlayAction = 'retry';
+      playTone(220, 'sawtooth', 0.25, 95);
+      const ov = document.getElementById('overlayScreen');
+      ov.classList.remove('hidden');
+      document.getElementById('medalRow').textContent = '🍄 ⭐ 🍄';
+      document.getElementById('overlayTitle').textContent = lang === 'en' ? 'Oops! Try Again!' : 'Eyvah! Tekrar Dene!';
+      document.getElementById('overlayDesc').textContent = lang === 'en'
+        ? `You scored ${Math.floor(score)} points! Tip: Double-jump in mid-air or try Little Kids Mode!`
+        : `${Math.floor(score)} puan topladın! İpucu: Havada çift zıpla veya Minikler Modunu dene!`;
+      document.getElementById('overlayBtn').textContent = lang === 'en' ? '↺ Play Again' : '↺ Tekrar Oyna';
     }
-  }
 
-  // Particles
-  particles.forEach(p => {
-    p.x += p.vx;
-    p.y += p.vy;
-    p.vy += 0.25;
-    p.life--;
-  });
-  particles = particles.filter(p => p.life > 0);
-}
+    function draw() {
+      const cfg = WORLDS[currentWorld];
 
-function gameOver() {
-  gameRunning = false;
-  const ov = document.getElementById('overlay');
-  ov.classList.remove('hidden');
-  document.getElementById('overlayTitle').textContent = lang === 'en'
-    ? `Great Run, ${selectedChar === 'taha' ? 'Taha' : 'Hakan'}! 🏆`
-    : `Harika Koşu, ${selectedChar === 'taha' ? 'Taha' : 'Hakan'}! 🏆`;
-  document.getElementById('overlayDesc').textContent = lang === 'en'
-    ? `You collected ${coins} coins and scored ${score} points! Want to play again?`
-    : `${coins} altın topladın ve ${score} puan kazandın! Tekrar oynamak ister misin?`;
-  document.getElementById('startBtn').textContent = lang === 'en' ? '↺ Play Again' : '↺ Tekrar Oyna';
-}
+      // Sky gradient
+      const grad = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
+      grad.addColorStop(0, cfg.skyTop);
+      grad.addColorStop(1, cfg.skyBottom);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, GROUND_Y);
 
-function drawCloud(x, y, s) {
-  ctx.fillStyle = '#ffffff';
-  ctx.beginPath();
-  ctx.arc(x, y, 24*s, 0, Math.PI*2);
-  ctx.arc(x + 24*s, y - 8*s, 30*s, 0, Math.PI*2);
-  ctx.arc(x + 52*s, y, 22*s, 0, Math.PI*2);
-  ctx.fill();
-}
+      // Night stars in World 2
+      if (cfg.stars) {
+        ctx.fillStyle = '#fef08a';
+        bgStars.forEach(s => {
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
 
-function drawHill(h) {
-  ctx.fillStyle = '#2ea44f';
-  ctx.beginPath();
-  ctx.moveTo(h.x, GROUND_Y);
-  ctx.quadraticCurveTo(h.x + h.w/2, GROUND_Y - h.h*1.6, h.x + h.w, GROUND_Y);
-  ctx.fill();
-}
-
-function drawPipe(ob) {
-  // Pipe body
-  ctx.fillStyle = '#16a34a';
-  ctx.fillRect(ob.x + 4, ob.y + 18, ob.w - 8, ob.h - 18);
-  ctx.fillStyle = '#4ade80';
-  ctx.fillRect(ob.x + 10, ob.y + 18, 10, ob.h - 18);
-  ctx.strokeStyle = '#052e16';
-  ctx.lineWidth = 3;
-  ctx.strokeRect(ob.x + 4, ob.y + 18, ob.w - 8, ob.h - 18);
-
-  // Pipe lip
-  ctx.fillStyle = '#22c55e';
-  ctx.fillRect(ob.x, ob.y, ob.w, 20);
-  ctx.strokeRect(ob.x, ob.y, ob.w, 20);
-}
-
-function drawPlayer() {
-  const x = player.x;
-  const y = player.y;
-  const isTaha = selectedChar === 'taha';
-  const mainColor = isTaha ? '#e63b12' : '#0a6fc2';
-  const overallColor = isTaha ? '#1d4ed8' : '#f59e0b';
-
-  ctx.save();
-  if (player.invincible > 0 && Math.floor(frameCount / 4) % 2 === 0) {
-    ctx.globalAlpha = 0.7;
-    ctx.shadowColor = '#fde047';
-    ctx.shadowBlur = 18;
-  }
-
-  // Overalls / Body
-  ctx.fillStyle = overallColor;
-  ctx.beginPath();
-  ctx.roundRect(x + 10, y + 30, 28, 24, 6);
-  ctx.fill();
-
-  // Shirt sleeves
-  ctx.fillStyle = mainColor;
-  ctx.fillRect(x + 6, y + 32, 8, 14);
-  ctx.fillRect(x + 34, y + 32, 8, 14);
-
-  // Yellow buttons
-  ctx.fillStyle = '#fde047';
-  ctx.beginPath();
-  ctx.arc(x + 17, y + 36, 3, 0, Math.PI*2);
-  ctx.arc(x + 31, y + 36, 3, 0, Math.PI*2);
-  ctx.fill();
-
-  // Shoes (running animation)
-  const step = gameRunning ? Math.sin(frameCount * 0.35) * 5 : 0;
-  ctx.fillStyle = '#78350f';
-  ctx.beginPath();
-  ctx.roundRect(x + 8 + step, y + 54, 14, 10, 4);
-  ctx.roundRect(x + 26 - step, y + 54, 14, 10, 4);
-  ctx.fill();
-
-  // Head
-  ctx.fillStyle = '#fed7aa';
-  ctx.beginPath();
-  ctx.arc(x + 24, y + 20, 14, 0, Math.PI*2);
-  ctx.fill();
-
-  // Eye & Smile
-  ctx.fillStyle = '#1e293b';
-  ctx.beginPath();
-  ctx.arc(x + 29, y + 18, 2.5, 0, Math.PI*2);
-  ctx.fill();
-  ctx.strokeStyle = '#9a3412';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.arc(x + 27, y + 23, 5, 0.1, Math.PI * 0.8);
-  ctx.stroke();
-
-  // Mario-style Cap (Red for Taha, Blue for Hakan)
-  ctx.fillStyle = mainColor;
-  ctx.beginPath();
-  ctx.arc(x + 23, y + 13, 14, Math.PI, 0);
-  ctx.fill();
-  ctx.fillRect(x + 20, y + 10, 22, 5); // Visor
-
-  // Cap Initial (T or H)
-  ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold 10px Fredoka, sans-serif';
-  ctx.fillText(isTaha ? 'T' : 'H', x + 21, y + 11);
-
-  ctx.restore();
-}
-
-function drawScene() {
-  // Sky
-  ctx.fillStyle = '#5c94fc';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  // Sun
-  ctx.fillStyle = '#fde047';
-  ctx.beginPath();
-  ctx.arc(860, 75, 42, 0, Math.PI*2);
-  ctx.fill();
-
-  // Hills & Clouds
-  hills.forEach(drawHill);
-  clouds.forEach(c => drawCloud(c.x, c.y, c.s));
-
-  // Ground (Mario Brick/Grass Style)
-  ctx.fillStyle = '#22c55e';
-  ctx.fillRect(0, GROUND_Y, canvas.width, 18);
-  ctx.fillStyle = '#c2410c';
-  ctx.fillRect(0, GROUND_Y + 18, canvas.width, canvas.height - GROUND_Y - 18);
-
-  // Scrolling ground blocks
-  ctx.strokeStyle = '#7c2d12';
-  ctx.lineWidth = 3;
-  const tileW = 48;
-  const offset = bgScroll % tileW;
-  for (let gx = -offset; gx < canvas.width; gx += tileW) {
-    ctx.strokeRect(gx, GROUND_Y + 18, tileW, 38);
-    ctx.strokeRect(gx + 24, GROUND_Y + 56, tileW, 40);
-  }
-
-  // Items
-  items.forEach(it => {
-    if (it.type === 'coin') {
-      ctx.fillStyle = '#facc15';
-      ctx.beginPath();
-      ctx.ellipse(it.x, it.y, 11, 15, 0, 0, Math.PI*2);
-      ctx.fill();
-      ctx.strokeStyle = '#ca8a04';
-      ctx.lineWidth = 2.5;
-      ctx.stroke();
-    } else if (it.type === 'qblock') {
-      ctx.fillStyle = it.hit ? '#94a3b8' : '#f59e0b';
-      ctx.fillRect(it.x, it.y, it.w, it.h);
-      ctx.strokeStyle = '#78350f';
-      ctx.lineWidth = 3;
-      ctx.strokeRect(it.x, it.y, it.w, it.h);
-      ctx.fillStyle = '#fff';
-      ctx.font = 'bold 26px Fredoka, sans-serif';
-      ctx.fillText(it.hit ? '✓' : '?', it.x + 15, it.y + 33);
-    } else if (it.type === 'mushroom') {
-      ctx.fillStyle = '#ef4444';
-      ctx.beginPath();
-      ctx.arc(it.x, it.y, 16, Math.PI, 0);
-      ctx.fill();
-      ctx.fillStyle = '#fef3c7';
-      ctx.fillRect(it.x - 9, it.y, 18, 12);
-      ctx.fillStyle = '#fff';
-      ctx.beginPath();
-      ctx.arc(it.x - 6, it.y - 7, 4, 0, Math.PI*2);
-      ctx.arc(it.x + 6, it.y - 7, 4, 0, Math.PI*2);
-      ctx.fill();
-    } else if (it.type === 'star') {
-      ctx.fillStyle = '#fde047';
-      ctx.font = '32px sans-serif';
-      ctx.fillText('⭐', it.x - 16, it.y + 10);
-    }
-  });
-
-  // Obstacles
-  obstacles.forEach(ob => {
-    if (ob.type === 'pipe') {
-      drawPipe(ob);
-    } else {
-      // Cute Chestnut Buddy
-      const h = ob.squashed ? 16 : ob.h;
-      const y = GROUND_Y - h;
-      ctx.fillStyle = '#92400e';
-      ctx.beginPath();
-      ctx.roundRect(ob.x, y, ob.w, h, 12);
-      ctx.fill();
-      if (!ob.squashed) {
-        ctx.fillStyle = '#fff';
+      // Clouds
+      ctx.fillStyle = cfg.stars ? 'rgba(255,255,255,0.2)' : 'rgba(255,255,255,0.88)';
+      clouds.forEach(c => {
         ctx.beginPath();
-        ctx.arc(ob.x + 14, y + 16, 5, 0, Math.PI*2);
-        ctx.arc(ob.x + 28, y + 16, 5, 0, Math.PI*2);
+        ctx.arc(c.x, c.y, 20 * c.size, 0, Math.PI * 2);
+        ctx.arc(c.x + 22 * c.size, c.y - 6 * c.size, 24 * c.size, 0, Math.PI * 2);
+        ctx.arc(c.x + 44 * c.size, c.y, 18 * c.size, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = '#000';
+      });
+
+      // Hills in background
+      ctx.fillStyle = currentWorld === 2 ? '#1e293b' : (currentWorld === 3 ? '#7f1d1d' : '#2b9348');
+      for (let i = 0; i < 5; i++) {
+        const hx = ((i * 260 - (worldDist * 0.35) % 260) + 900) % 1160 - 130;
         ctx.beginPath();
-        ctx.arc(ob.x + 13, y + 16, 2.5, 0, Math.PI*2);
-        ctx.arc(ob.x + 27, y + 16, 2.5, 0, Math.PI*2);
+        ctx.arc(hx, GROUND_Y, 85, Math.PI, 0);
         ctx.fill();
       }
+
+      // Ground
+      ctx.fillStyle = cfg.groundBody;
+      ctx.fillRect(0, GROUND_Y, canvas.width, canvas.height - GROUND_Y);
+      ctx.fillStyle = cfg.groundTop;
+      ctx.fillRect(0, GROUND_Y, canvas.width, 16);
+
+      // Castle & Flagpole at end of world
+      const flagX = cfg.length - worldDist + 160;
+      if (flagX < canvas.width + 250) {
+        // Flagpole
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(flagX, 130, 6, GROUND_Y - 130);
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath();
+        ctx.arc(flagX + 3, 126, 9, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Flag
+        ctx.fillStyle = '#22c55e';
+        ctx.beginPath();
+        ctx.moveTo(flagX + 6, flagY);
+        ctx.lineTo(flagX + 54, flagY + 16);
+        ctx.lineTo(flagX + 6, flagY + 32);
+        ctx.fill();
+
+        // Royal Castle
+        const cx = flagX + 85;
+        ctx.fillStyle = '#d97706';
+        ctx.fillRect(cx, GROUND_Y - 120, 110, 120);
+        ctx.fillStyle = '#b45309';
+        ctx.fillRect(cx + 22, GROUND_Y - 165, 66, 45);
+        // Battlements
+        for (let b = 0; b < 5; b++) {
+          ctx.fillRect(cx + b * 23, GROUND_Y - 132, 14, 12);
+        }
+        // Castle Door
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath();
+        ctx.arc(cx + 55, GROUND_Y - 28, 22, Math.PI, 0);
+        ctx.fillRect(cx + 33, GROUND_Y - 28, 44, 28);
+        ctx.fill();
+      }
+
+      // Blocks
+      blocks.forEach(b => {
+        if (b.x < -50 || b.x > canvas.width + 50) return;
+        ctx.fillStyle = b.hit ? '#94a3b8' : (b.type === 'mystery' ? '#f59e0b' : '#b45309');
+        ctx.fillRect(b.x, b.y, b.w, b.h);
+        ctx.strokeStyle = '#451a03';
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(b.x, b.y, b.w, b.h);
+        if (b.type === 'mystery' && !b.hit) {
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 22px Fredoka';
+          ctx.textAlign = 'center';
+          ctx.fillText('?', b.x + 20, b.y + 28);
+        }
+      });
+
+      // Pipes
+      obstacles.forEach(o => {
+        if (o.x < -70 || o.x > canvas.width + 70) return;
+        ctx.fillStyle = cfg.pipeColor;
+        ctx.fillRect(o.x + 4, o.y + 14, o.w - 8, o.h - 14);
+        ctx.fillRect(o.x, o.y, o.w, 16);
+        ctx.strokeStyle = cfg.pipeDark;
+        ctx.lineWidth = 3;
+        ctx.strokeRect(o.x + 4, o.y + 14, o.w - 8, o.h - 14);
+        ctx.strokeRect(o.x, o.y, o.w, 16);
+      });
+
+      // Enemies
+      enemies.forEach(e => {
+        if (e.squashed || e.x < -50 || e.x > canvas.width + 50) return;
+        ctx.fillStyle = '#92400e';
+        ctx.beginPath();
+        ctx.arc(e.x + 19, e.y + 18, 18, Math.PI, 0);
+        ctx.fill();
+        ctx.fillStyle = '#fde68a';
+        ctx.fillRect(e.x + 8, e.y + 18, 22, 14);
+        // Eyes
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(e.x + 11, e.y + 10, 5, 7);
+        ctx.fillRect(e.x + 22, e.y + 10, 5, 7);
+        ctx.fillStyle = '#000';
+        ctx.fillRect(e.x + 12, e.y + 12, 3, 4);
+        ctx.fillRect(e.x + 23, e.y + 12, 3, 4);
+      });
+
+      // Collectibles
+      collectibles.forEach(c => {
+        if (c.taken || c.x < -40 || c.x > canvas.width + 40) return;
+        if (c.type === 'coin') {
+          ctx.fillStyle = '#facc15';
+          ctx.beginPath();
+          ctx.ellipse(c.x, c.y, 10, 13, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#ca8a04';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        } else if (c.type === 'star') {
+          ctx.font = '26px Arial';
+          ctx.textAlign = 'center';
+          ctx.fillText('⭐', c.x, c.y + 9);
+        } else if (c.type === 'mushroom') {
+          ctx.font = '26px Arial';
+          ctx.textAlign = 'center';
+          ctx.fillText('🍄', c.x, c.y + 9);
+        }
+      });
+
+      // Draw Hero (Taha or Hakan)
+      const capColor = hero === 'taha' ? '#e63b12' : '#0a6fc2';
+      const shirtColor = hero === 'taha' ? '#ef4444' : '#3b82f6';
+      const capLetter = hero === 'taha' ? 'T' : 'H';
+
+      ctx.save();
+      if (player.starPower > 0) {
+        ctx.shadowColor = '#fde047';
+        ctx.shadowBlur = 18;
+      }
+      // Overalls
+      ctx.fillStyle = '#1d4ed8';
+      ctx.fillRect(player.x + 9, player.y + 28, 24, 18);
+      // Shirt
+      ctx.fillStyle = shirtColor;
+      ctx.fillRect(player.x + 7, player.y + 22, 28, 12);
+      // Head
+      ctx.fillStyle = '#fed7aa';
+      ctx.beginPath();
+      ctx.arc(player.x + 21, player.y + 15, 12, 0, Math.PI * 2);
+      ctx.fill();
+      // Cap
+      ctx.fillStyle = capColor;
+      ctx.beginPath();
+      ctx.arc(player.x + 21, player.y + 11, 13, Math.PI, 0);
+      ctx.fillRect(player.x + 18, player.y + 8, 20, 5);
+      ctx.fill();
+      // Letter on Cap
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 10px Fredoka';
+      ctx.textAlign = 'center';
+      ctx.fillText(capLetter, player.x + 21, player.y + 9);
+      // Eye
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.arc(player.x + 26, player.y + 14, 2.3, 0, Math.PI * 2);
+      ctx.fill();
+      // Feet
+      const step = Math.sin(player.runFrame) * 4;
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(player.x + 8 + step, player.y + 46, 11, 8);
+      ctx.fillRect(player.x + 23 - step, player.y + 46, 11, 8);
+      ctx.restore();
+
+      // Particles
+      particles.forEach(p => {
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+        ctx.fill();
+      });
     }
-  });
 
-  // Particles
-  particles.forEach(p => {
-    ctx.fillStyle = p.color;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, 4, 0, Math.PI*2);
-    ctx.fill();
-  });
+    function loop() {
+      update();
+      draw();
+      requestAnimationFrame(loop);
+    }
 
-  drawPlayer();
-}
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('soundBtn').textContent = soundOn
+        ? (lang === 'en' ? '🔊 Sound: ON' : '🔊 Ses: AÇIK')
+        : (lang === 'en' ? '🔇 Sound: OFF' : '🔇 Ses: KAPALI');
+    }
 
-function loop() {
-  if (!gameRunning) return;
-  update();
-  drawScene();
-  animId = requestAnimationFrame(loop);
-}
+    function toggleLang() {
+      lang = lang === 'en' ? 'tr' : 'en';
+      document.getElementById('langBtn').textContent = lang === 'en' ? "Türkçe'ye Geç 🇹🇷" : 'Switch to English 🇬🇧';
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.textContent = el.getAttribute(`data-${lang}`);
+      });
+      toggleSound(); toggleSound(); // refresh sound label
+      updateHud();
+      if (gameState === 'start') showStartOverlay();
+    }
 
-drawScene();
-</script>
+    window.addEventListener('keydown', e => {
+      if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
+        e.preventDefault();
+        if (gameState === 'playing') triggerJump();
+        else if (!document.getElementById('overlayScreen').classList.contains('hidden')) handleOverlayAction();
+      }
+    });
+
+    canvas.addEventListener('pointerdown', () => {
+      if (gameState === 'playing') triggerJump();
+    });
+
+    initWorldObjects();
+    showStartOverlay();
+    loop();
+  </script>
 </body>
 </html>
